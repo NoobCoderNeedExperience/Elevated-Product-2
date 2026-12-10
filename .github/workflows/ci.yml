@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    name: Firmware (core tests + ESP32 build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core unit tests (g++)
+        run: make -C firmware test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Unit tests with Unity (pio test -e native)
+        working-directory: firmware
+        run: pio test -e native
+      - name: Build ESP32 firmware with the example secrets
+        working-directory: firmware
+        run: |
+          cp include/secrets.h.example include/secrets.h
+          pio run -e esp32dev

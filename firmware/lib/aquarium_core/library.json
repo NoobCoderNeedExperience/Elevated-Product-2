@@ -1,0 +1,8 @@
+{
+  "name": "aquarium_core",
+  "version": "1.0.0",
+  "description": "Hardware-independent logic of the Elevated Smart Aquarium sensor device (sampling, validation, pH calibration, Contract 1 readings, offline queue, LCD layout).",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": { "flags": ["-std=gnu++17"] }
+}
