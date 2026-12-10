@@ -1,0 +1,38 @@
+{
+  "name": "elevated-aquarium-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Elevated Smart Aquarium backend API (Express + TypeScript + Firebase RTDB)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "demo": "tsx src/index.ts --demo",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/src/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:emulator": "npx -y firebase-tools@15.39.0 emulators:exec --project demo-elevated --config ../firebase/firebase.json --only database,auth \"vitest run\"",
+    "provision": "tsx scripts/provision.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "firebase-admin": "^13.10.0",
+    "nodemailer": "^10.6.6"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/supertest": "^6.0.3",
+    "firebase": "^12.19.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "tanks": {
+      "$tank": { ".read": "auth != null && root.child('tank_members').child($tank).child(auth.uid).exists()" }
+    },
+    "latest": {
+      "$tank": { ".read": "auth != null && root.child('tank_members').child($tank).child(auth.uid).exists()" }
+    },
+    "readings": {
+      "$tank": {
+        ".read": "auth != null && root.child('tank_members').child($tank).child(auth.uid).exists()",
+        ".indexOn": ["received_ms"]
+      }
+    },
+    "stats_1m": {
+      "$tank": { ".read": "auth != null && root.child('tank_members').child($tank).child(auth.uid).exists()" }
+    },
+    "stats_1h": {
+      "$tank": { ".read": "auth != null && root.child('tank_members').child($tank).child(auth.uid).exists()" }
+    },
+    "settings": {
+      "$tank": { ".read": "auth != null && root.child('tank_members').child($tank).child(auth.uid).exists()" }
+    },
+    "alerts": {
+      "$tank": {
+        ".read": "auth != null && root.child('tank_members').child($tank).child(auth.uid).exists()",
+        ".indexOn": ["opened_at"]
+      }
+    },
+    "calibrations": {
+      "$tank": {
+        ".read": "auth != null && root.child('tank_members').child($tank).child(auth.uid).exists()",
+        ".indexOn": ["recorded_at"]
+      }
+    },
+    "tank_members": {
+      "$tank": {
+        "$uid": { ".read": "auth != null && auth.uid === $uid" }
+      }
+    },
+    "user_tanks": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid" }
+    },
+    "users": {
+      ".indexOn": ["email"],
+      "$uid": { ".read": "auth != null && auth.uid === $uid" }
+    }
+  }
+}
