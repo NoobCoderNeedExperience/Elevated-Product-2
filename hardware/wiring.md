@@ -1,5 +1,7 @@
 # Sơ đồ nối dây và bảng chân — Elevated Smart Aquarium
 
+Lắp vào hộp từng bước, có danh sách dây Dupont: [`docs/assembly.md`](../docs/assembly.md).
+
 Sơ đồ hình: [`wiring.svg`](wiring.svg). Bảng chân khớp với `firmware/include/config.h`; nếu đổi chân thì sửa cả hai.
 
 > **An toàn điện (DEV-NFR-07):** chân ADC của ESP32 không bao giờ được vượt 3,3 V. Mạch pH PH-4502C chạy 5 V và chân `Po` có thể lên gần 5 V, vì vậy **luôn** đi qua cầu chia 4,7 kΩ / 6,8 kΩ. Đo điện áp `Po` bằng đồng hồ trước khi nối vào ESP32 (xem `docs/bring-up.md`, bước 2).
@@ -13,16 +15,17 @@ Sơ đồ hình: [`wiring.svg`](wiring.svg). Bảng chân khớp với `firmware
 | GPIO21 (SDA) | Bộ chuyển mức LV1 → HV1 → SDA của LCD | C3 (I2C) | |
 | GPIO22 (SCL) | Bộ chuyển mức LV2 → HV2 → SCL của LCD | C3 (I2C) | |
 | 3V3 | DS18B20 dây đỏ, chuyển mức LV | C4 | Ổn áp 3,3 V trên bo ESP32 (~600 mA) |
-| VIN / 5V | Nguồn 5 V: mạch pH V+, LCD VCC, chuyển mức HV | C4 | Từ adapter 5 V 2 A |
+| VIN / 5V | Nguồn 5 V: mạch pH V+, LCD VCC, chuyển mức HV | C4 | Từ cổng USB (củ sạc 5 V 2 A) |
 | GND | Mọi GND (một điểm mass chung) | C4 | DS18B20 đen, mạch pH G (cả 2 chân), LCD GND, chuyển mức GND |
 
 ## Từng khối
 
 ### Nguồn (C4)
-- Adapter 5 V 2 A → chân **VIN (5V)** của ESP32 và đường 5 V chung; GND adapter → GND chung.
+- Củ sạc USB 5 V 2 A → cáp USB → cổng USB của ESP32 (ló ra khe ở thành phải hộp). Cùng cổng này dùng để nạp firmware.
+- Đường 5 V chung lấy từ chân **VIN (5V)** của ESP32; chân này nhận 5 V từ cổng USB qua một diode nên thường chỉ khoảng 4,6–4,9 V.
 - Đường 3,3 V lấy từ chân **3V3** của bo ESP32.
-- Tải ước tính lúc cao điểm: ESP32 khi phát Wi-Fi ~250 mA, LCD có đèn nền ~40–80 mA, mạch pH ~10 mA, DS18B20 < 2 mA → **< 0,6 A**, adapter 2 A dư tải.
-- Khi nạp firmware qua USB, **rút adapter 5 V** ra (một số bo DevKit không có diode chặn giữa USB và VIN).
+- Tải ước tính lúc cao điểm: ESP32 khi phát Wi-Fi ~250 mA, LCD có đèn nền ~40–80 mA, mạch pH ~10 mA, DS18B20 < 2 mA → **< 0,6 A**, củ sạc 2 A dư tải.
+- Không cấp thêm nguồn 5 V nào khác vào chân VIN khi đang cắm USB.
 
 ### Nhiệt độ DS18B20 (C1)
 | Dây DS18B20 | Nối tới |

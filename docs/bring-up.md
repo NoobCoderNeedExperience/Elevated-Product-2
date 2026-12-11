@@ -1,7 +1,7 @@
 # Lắp ráp và chạy thiết bị lần đầu (khi hàng về)
 
 Phần mềm, website, cơ sở dữ liệu và bản vẽ 3D đã xong. Tài liệu này là các bước còn lại cần tay người: in 3D, nối dây, nạp firmware, hiệu chuẩn và chạy thử phần cứng (HW-01…HW-09).
-Bảng chân: [`hardware/wiring.md`](../hardware/wiring.md) · Linh kiện: [`hardware/bom.csv`](../hardware/bom.csv) · In 3D: [`hardware/cad/README.md`](../hardware/cad/README.md) · Firebase/Render: [`setup-firebase.md`](setup-firebase.md).
+Lắp linh kiện từng bước: [`assembly.md`](assembly.md) · Bảng chân: [`hardware/wiring.md`](../hardware/wiring.md) · Linh kiện: [`hardware/bom.csv`](../hardware/bom.csv) · In 3D: [`hardware/cad/README.md`](../hardware/cad/README.md) · Firebase/Render: [`setup-firebase.md`](setup-firebase.md).
 
 ## 0. Trước khi hàng về
 - [ ] Làm xong `setup-firebase.md` (bước 1–6): website chạy được, đã có DEVICE TOKEN cho `dev-01`.
@@ -26,7 +26,7 @@ Theo `hardware/wiring.md`. Thứ tự an toàn: GND chung → 3,3 V và 5 V → 
 cd firmware
 cp include/secrets.h.example include/secrets.h   # file này không bao giờ được commit
 # sửa secrets.h: WIFI_SSID, WIFI_PASSWORD (Wi-Fi 2,4 GHz), DEVICE_ID, TANK_ID, DEVICE_TOKEN, API_BASE_URL
-pio run -e esp32dev -t upload        # rút adapter 5 V khi cắm USB
+pio run -e esp32dev -t upload        # cắm cáp USB từ máy tính vào ESP32
 pio device monitor                   # 115200 baud
 ```
 Nhật ký mong đợi: dòng khởi động, `[wifi] <IP>`, mẫu `[s] ... T=26.2 PH=7.10 pin=...mV` mỗi giây, `[tx] 201 ...` mỗi 15 giây. LCD hiện `TEMP 26.2C` / `PH 7.10`, ký hiệu Wi-Fi và `NTP?` cho tới khi đồng bộ giờ.
@@ -51,8 +51,8 @@ cal show
 ```
 Sau đó nhúng lại vào pH 6.86 và vào trang **Cài đặt → Hiệu chuẩn pH** của website: chọn dung dịch 6.86, nhập số LCD đang hiện, bấm ghi. Nếu lệch quá 0,1 pH, website đánh dấu pH “Chưa hiệu chuẩn” cho tới lần hiệu chuẩn đạt tiếp theo. Firmware chưa hiệu chuẩn gửi `ph-cal-default` và website cũng đánh dấu như vậy.
 
-## 6. Lắp vào bể
-Theo `hardware/cad/README.md`, mục “Lắp đặt”: lắp linh kiện vào hộp, đóng nắp, dán hộp ngoài kính và giá đỡ đầu dò trong kính bằng silicon cho bể cá (đợi khô 24–48 giờ), vòng võng cho dây.
+## 6. Lắp vào hộp và vào bể
+Làm theo [`assembly.md`](assembly.md) từng bước (tóm tắt trong `hardware/cad/README.md`, mục “Lắp đặt”): lắp linh kiện vào hộp, đóng nắp, dán hộp ngoài kính và giá đỡ đầu dò trong kính bằng silicon cho bể cá (đợi khô 24–48 giờ), vòng võng cho dây.
 
 ## 7. Chạy thử phần cứng (18–19/12)
 Ghi kết quả vào `docs/test_results.md`. Các lệnh serial `inject ...` giúp tạo lỗi mà không phải rút dây thật.

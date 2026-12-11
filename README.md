@@ -44,7 +44,8 @@ cd frontend && npm test               # website
 1. [Tạo Firebase và triển khai](docs/setup-firebase.md): tạo project, khóa bí mật, cấp token thiết bị, deploy lên Render.
 2. [In 3D](hardware/cad/README.md): đo lại kích thước thật trước khi in.
 3. [Nối dây](hardware/wiring.md) và [BOM](hardware/bom.csv).
-4. [Lắp ráp, nạp firmware, hiệu chuẩn pH và test phần cứng](docs/bring-up.md).
+4. [Lắp linh kiện vào hộp từng bước](docs/assembly.md).
+5. [Nạp firmware, hiệu chuẩn pH và test phần cứng](docs/bring-up.md).
 
 Tham khảo: [danh sách việc](docs/tasks.md), [API](docs/api.md), [contract dữ liệu](docs/contracts.md), [kết quả test](docs/test_results.md).
 

@@ -8,9 +8,9 @@ B06,pH conditioning board,"PH-4502C style, 5 V supply, analogue Po output",1,pH 
 B07,pH buffer solutions,"pH 4.01, 6.86, 9.18 powder or liquid",1 set,Calibration (UC-7),Plus distilled water for rinsing
 B08,LCD 16x2 with I2C backpack,PCF8574 backpack at 0x27 or 0x3F,1,Local display (C3),
 B09,Bidirectional logic level shifter,"4-channel BSS138, 3.3 V <-> 5 V",1,I2C to the 5 V LCD backpack,
-B10,5 V power adapter,"5 V DC, 2 A, regulated",1,Power supply (C4),Peak load estimate ~0.6 A; 2 A leaves margin (DEV-NFR-07)
+B10,5 V USB charger,"5 V, 2 A, USB output",1,Power supply (C4),Peak load estimate ~0.6 A; 2 A leaves margin (DEV-NFR-07)
 B11,USB cable for the ESP32,Matching the adapter and the ESP32 port (micro-USB or USB-C); plug body about 11.5 x 8 mm,1,Power supply (C4),Measure the plug and set usb_plug in hardware/cad/common.scad
-B12,Buck converter (optional),"MP1584 or LM2596, only if the supply is 9-12 V",0-1,Power supply (C4),Not needed with a 5 V adapter
+B12,Buck converter (optional),"MP1584 or LM2596, only if the supply is 9-12 V",0-1,Power supply (C4),Not needed with a 5 V USB charger
 B13,Printed box (box_base + box_lid),"149.6 x 71.5 x 27.6 mm outside, PETG or PLA",1,Electronics housing (DEV-NFR-08),"Printed, not bought; see hardware/cad/README.md (not certified IP65)"
 B15,Screws,"M3 x 10 countersunk self-tapping (x3, lid), M3 x 6 self-tapping (x8, pH board and LCD)",1 set,"Box lid, pH board, LCD",
 B16,Zip ties,2.5 mm wide,2,DS18B20 lead strain relief in the box,

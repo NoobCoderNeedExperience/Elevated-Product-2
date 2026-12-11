@@ -22,8 +22,8 @@
 
   <!-- Power -->
   <rect x="40" y="90" width="200" height="60" rx="8" fill="#fff4e6" stroke="#b35c00" stroke-width="2"/>
-  <text x="140" y="116" text-anchor="middle" font-weight="bold">Adapter 5 V 2 A (C4)</text>
-  <text x="140" y="136" text-anchor="middle" font-size="12">+5V / GND</text>
+  <text x="140" y="116" text-anchor="middle" font-weight="bold">Củ sạc USB 5 V 2 A (C4)</text>
+  <text x="140" y="136" text-anchor="middle" font-size="12">qua cổng USB → VIN / GND</text>
   <path d="M240 110 H330 V215 H380" fill="none" stroke="#c92a2a" stroke-width="3"/>
   <path d="M240 135 H310 V295 H380" fill="none" stroke="#000" stroke-width="3"/>
 
