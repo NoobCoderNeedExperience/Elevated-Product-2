@@ -7,13 +7,32 @@ File STL đã xuất sẵn trong [`../stl/`](../stl), ảnh xem trước trong [
 
 Không có chi tiết nào treo lên mép bể: tất cả **dán keo** vào kính.
 
-| Chi tiết | File nguồn | STL | Yêu cầu | Số lượng |
-|---|---|---|---|---|
-| Đế hộp, dán vào mặt ngoài kính, chứa ESP32, mạch pH, bộ chuyển mức, điện trở | `box_base.scad` | `box_base.stl` | DEV-NFR-08 | 1 |
-| Nắp hộp: cửa sổ LCD 16x2 ở mặt ngoài, 4 trụ bắt LCD, lưỡi đóng khe dây | `box_lid.scad` | `box_lid.stl` | DEV-NFR-08 | 1 |
-| Giá đầu dò DS18B20, dán kính phía trong bể, 2 kẹp chữ C | `ds18b20_holder.scad` | `ds18b20_holder.stl` | DEV-NFR-08, 09 | 1 |
-| Giá đầu dò pH, 2 kẹp chữ C + lồng bảo vệ bầu thuỷ tinh | `ph_probe_holder.scad` | `ph_probe_holder.stl` | DEV-NFR-08, 09 | 1 |
-| Kẹp đi dây cáp (2 rãnh), dán kính | `cable_clip.scad` | `cable_clip.stl` | DEV-NFR-08 | 2–3 |
+Mỗi chi tiết có **số thứ tự P1–P5** theo đúng thứ tự dùng trong [hướng dẫn lắp](../../docs/assembly.md).
+Số được in liền trên chi tiết (xem mục “Số thứ tự trên chi tiết” bên dưới) và nằm ở đầu tên file STL.
+
+| Số | Chi tiết | File nguồn | STL | Ảnh | Yêu cầu | Số lượng |
+|---|---|---|---|---|---|---|
+| **P1** | Đế hộp, dán vào mặt ngoài kính, chứa ESP32, mạch pH, bộ chuyển mức, điện trở | `box_base.scad` | `P1_box_base.stl` | [ảnh](preview/P1_box_base.png) | DEV-NFR-08 | 1 |
+| **P2** | Nắp hộp: cửa sổ LCD 16x2 ở mặt ngoài, 4 trụ bắt LCD, lưỡi đóng khe dây | `box_lid.scad` | `P2_box_lid.stl` | [ngoài](preview/P2_box_lid.png), [trong](preview/P2_box_lid_inside.png) | DEV-NFR-08 | 1 |
+| **P3** | Giá đầu dò DS18B20, dán kính phía trong bể, 2 kẹp chữ C | `ds18b20_holder.scad` | `P3_ds18b20_holder.stl` | [ảnh](preview/P3_ds18b20_holder.png) | DEV-NFR-08, 09 | 1 |
+| **P4** | Giá đầu dò pH, 2 kẹp chữ C + lồng bảo vệ bầu thuỷ tinh | `ph_probe_holder.scad` | `P4_ph_probe_holder.stl` | [ảnh](preview/P4_ph_probe_holder.png) | DEV-NFR-08, 09 | 1 |
+| **P5** | Kẹp đi dây cáp (2 rãnh), dán kính | `cable_clip.scad` | `P5_cable_clip.stl` | [ảnh](preview/P5_cable_clip.png) | DEV-NFR-08 | 2–3 |
+
+## Số thứ tự trên chi tiết
+
+Chữ cao 6–10 mm, kiểu đậm, cao (hoặc sâu) 0,6 mm = 3 lớp in 0,2 mm, đọc rõ với đầu phun 0,4 mm.
+Số luôn nằm ở mặt bị che hoặc khuất sau khi lắp, **không** ở mặt dán keo và **không** ở mặt ngoài nắp.
+
+| Số | Vị trí chữ | Kiểu |
+|---|---|---|
+| **P1** | Mặt sàn bên trong đế, chỗ nằm dưới LCD, kèm mũi tên chỉ về thành có khe USB và BNC | nổi |
+| **P2** | Mặt trong nắp, dưới cửa sổ LCD, kèm mũi tên giống P1 | chìm (vì đầu Dupont của bo nối nằm ngay bên dưới) |
+| **P3** | Mặt trước thanh dán, giữa 2 kẹp chữ C, bị đầu dò che khi lắp | nổi |
+| **P4** | Mặt trước thanh dán, giữa 2 kẹp chữ C, bị đầu dò che khi lắp | nổi |
+| **P5** | Mặt trước đoạn đuôi dài 10 mm dưới 2 rãnh cáp (đuôi này mới thêm để có chỗ ghi số, cũng tăng diện tích dán) | nổi |
+
+**Ghép đế với nắp:** mũi tên trên P1 và trên P2 cùng chỉ về thành có cổng USB và đầu BNC. Khi úp nắp, hai mũi tên phải cùng hướng.
+Muốn đổi cỡ chữ: sửa `label_size`, `label_depth` trong `common.scad`.
 
 ## Hộp cỡ iPhone 17
 
@@ -61,17 +80,20 @@ Nhìn từ phía phòng (qua nắp):
 
 ```bash
 cd hardware/cad
+n=1
 for f in box_base box_lid ds18b20_holder ph_probe_holder cable_clip; do
-  openscad -o ../stl/$f.stl $f.scad
+  openscad -o ../stl/P${n}_$f.stl $f.scad   # P1_box_base.stl ... P5_cable_clip.stl
+  n=$((n+1))
 done
 ```
 
-Xem chi tiết ở tư thế lắp đặt: đặt `print_orientation = false` trong `common.scad`.
+Xem chi tiết ở tư thế lắp đặt: đặt `print_orientation = false` trong `common.scad`. Số P1–P5 cần font Liberation Sans (có sẵn khi cài OpenSCAD trên Linux; trên Windows/macOS OpenSCAD tự thay font khác nếu thiếu).
 
 ## Cài đặt in
 
 | | Đế và nắp hộp | Giá đỡ đầu dò, kẹp cáp |
 |---|---|---|
+| Chi tiết | P1, P2 | P3, P4, P5 |
 | Vật liệu | PETG (chịu ẩm, ít cong hơn) hoặc PLA | PLA (theo spec) hoặc PETG (bền nước hơn) |
 | Lớp | 0,2 mm | 0,2 mm |
 | Vỏ (perimeter) | 4 | 4 |
@@ -86,11 +108,11 @@ Kẹp chữ C được in theo vòng tròn nằm ngang nên uốn được mà k
 Keo dùng cho mọi chi tiết: **silicon trung tính dùng cho bể cá** (100 % silicone, loại không chống nấm mốc) hoặc băng keo 2 mặt VHB cho hộp.
 Silicon cần dán lên **kính khô, sạch cồn** và để khô 24–48 giờ trước khi chạm nước.
 
-1. **Lắp hộp trước khi dán**: ESP32 đặt lên 2 gờ, đẩy sát thành phải cho cổng USB ló ra khe, giữ bằng băng keo xốp 2 mặt trên gờ. Mạch pH bắt 4 vít M3 tự ren, đầu BNC ló ra khe dưới bên phải. Bộ chuyển mức và điện trở (hàn trên miếng perfboard nhỏ) dán băng keo xốp ở góc dưới bên trái. LCD bắt 4 vít M3 lên 4 trụ của nắp.
-2. **Đóng nắp**: cắm cáp USB và luồn dây DS18B20 qua lỗ trước, rồi đậy nắp, bắt 3 vít M3 × 10 đầu bằng. Muốn kín hơn, chạy một đường silicon mỏng trên mép thành trước khi đậy và quanh dây ở các khe.
+1. **Lắp hộp (P1 + P2) trước khi dán**: ESP32 đặt lên 2 gờ, đẩy sát thành phải cho cổng USB ló ra khe, giữ bằng băng keo xốp 2 mặt trên gờ. Mạch pH bắt 4 vít M3 tự ren, đầu BNC ló ra khe dưới bên phải. Bộ chuyển mức và điện trở (hàn trên miếng perfboard nhỏ) dán băng keo xốp ở góc dưới bên trái. LCD bắt 4 vít M3 lên 4 trụ của nắp P2.
+2. **Đóng nắp**: cắm cáp USB và luồn dây DS18B20 qua lỗ trước, rồi đậy nắp (mũi tên trên P1 và P2 cùng hướng), bắt 3 vít M3 × 10 đầu bằng. Muốn kín hơn, chạy một đường silicon mỏng trên mép thành trước khi đậy và quanh dây ở các khe.
 3. **Dán hộp**: dán mặt đáy vào **mặt ngoài** kính bể, cao hơn mặt nước, chỗ không bị nước tràn. Mặt LCD hướng ra phòng, cạnh có cổng USB và BNC nên quay về phía dễ đi dây.
-4. **Giá DS18B20 và giá pH**: dán miếng dán phía trên của giá vào **mặt trong** kính, **phía trên mặt nước** (dán lúc kính ở đó khô). Thân giá thả xuống nước. Ấn đầu dò vào 2 kẹp từ phía trước. Đầu dò nhiệt cách kính 10 mm. Bầu thuỷ tinh pH nằm trong lồng, thấp hơn mép trên miếng dán khoảng 126 mm, nên mặt nước cần cao hơn đầu bầu ít nhất 2–3 cm. Lấy đầu dò ra bằng tay để rửa và hiệu chuẩn (DEV-NFR-09).
-5. **Kẹp cáp**: dán 1–2 cái trên kính để giữ dây từ đầu dò đi qua mép bể sang hộp. Tạo một **vòng võng** (drip loop) ở mỗi dây trước khi vào hộp để nước chảy xuống không theo dây vào trong.
+4. **Giá DS18B20 (P3) và giá pH (P4)**: dán miếng dán phía trên của giá vào **mặt trong** kính, **phía trên mặt nước** (dán lúc kính ở đó khô). Thân giá thả xuống nước. Ấn đầu dò vào 2 kẹp từ phía trước. Đầu dò nhiệt cách kính 10 mm. Bầu thuỷ tinh pH nằm trong lồng, thấp hơn mép trên miếng dán khoảng 126 mm, nên mặt nước cần cao hơn đầu bầu ít nhất 2–3 cm. Lấy đầu dò ra bằng tay để rửa và hiệu chuẩn (DEV-NFR-09).
+5. **Kẹp cáp (P5)**: dán 1–2 cái trên kính để giữ dây từ đầu dò đi qua mép bể sang hộp. Tạo một **vòng võng** (drip loop) ở mỗi dây trước khi vào hộp để nước chảy xuống không theo dây vào trong.
 
 ## Lưu ý về IP65
 

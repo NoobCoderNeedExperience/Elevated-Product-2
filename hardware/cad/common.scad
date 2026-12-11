@@ -55,6 +55,38 @@ ds18_cable_d = 4.5;        // ASSUMED: DS18B20 lead outer diameter
 m3_clear   = 3.3;
 m3_pilot   = 2.6;   // for M3 self-tapping into PLA
 
+// --- Part numbers ------------------------------------------------------------
+// Every printed part carries its number P1..P5, in the order it is used in
+// docs/assembly.md, as raised text on a face that is hidden or out of the way
+// once assembled (never on a glue face or on the lid's outside):
+//   P1 box_base        inside floor, under the LCD, with an arrow to the USB/BNC wall
+//   P2 box_lid         inside face, bottom-left, sunk, with the matching arrow
+//   P3 ds18b20_holder  front of the strip between the two clips (behind the probe)
+//   P4 ph_probe_holder front of the strip between the two clips (behind the probe)
+//   P5 cable_clip      front of the short tail below the cable loops
+label_font  = "Liberation Sans:style=Bold";
+label_size  = 7;     // cap height, mm: 6-10 mm reads well with a 0.4 mm nozzle
+label_depth = 0.6;   // raised height: 3 layers at 0.2 mm
+
+// Raised text in the XY plane, centred on the origin, readable from +Z
+// (mirrored = readable from -Z).
+module label_text(t, size = label_size, h = label_depth, mirrored = false) {
+  if (mirrored) mirror([1, 0, 0]) linear_extrude(h) text(t, size = size, font = label_font, halign = "center", valign = "center");
+  else linear_extrude(h) text(t, size = size, font = label_font, halign = "center", valign = "center");
+}
+
+// Raised text standing on a face whose outward normal is +Y, Z up, readable
+// when you look at that face from +Y.
+module label_front(t, size = label_size, h = label_depth) {
+  rotate([90, 0, 180]) label_text(t, size, h);
+}
+
+// Raised arrow in the XY plane pointing to +X; the base and the lid carry the
+// same arrow so both point to the wall with the USB and BNC slots.
+module align_arrow(len = 9, w = 8, h = label_depth) {
+  linear_extrude(h) polygon([[-len / 2, -w / 4], [0, -w / 4], [0, -w / 2], [len / 2, 0], [0, w / 2], [0, w / 4], [-len / 2, w / 4]]);
+}
+
 module rounded_box(size, r = 2) {
   // Box with rounded vertical edges.
   hull() for (x = [r, size[0] - r], y = [r, size[1] - r]) translate([x, y, 0]) cylinder(r = r, h = size[2]);

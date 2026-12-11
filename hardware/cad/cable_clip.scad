@@ -4,13 +4,16 @@ include <common.scad>
 
 width = 12;
 pad_h = 22;
+tail_h = 10;            // strip continues below the loops: room for the part number P5
 loops = [6.5, 6.5];     // ASSUMED cable outer diameters: DS18B20 lead ~4 mm, pH BNC lead ~5-6 mm
 
 module cable_clip() {
   difference() {
-    translate([0, 0, -pad_h]) cube([width, pad_t, pad_h]);
-    for (z = [-pad_h + 5 : 5 : -4]) translate([-1, -0.01, z]) cube([width + 2, groove, 1.2]);
+    translate([0, 0, -pad_h - tail_h]) cube([width, pad_t, pad_h + tail_h]);
+    for (z = [-pad_h - tail_h + 5 : 5 : -4]) translate([-1, -0.01, z]) cube([width + 2, groove, 1.2]);
   }
+  // part number P5 on the front of the tail, below the cables
+  translate([width / 2, pad_t - 0.01, -pad_h - tail_h / 2]) label_front("P5", 6);
   for (i = [0 : len(loops) - 1]) {
     d = loops[i];
     // cables run vertically (along Z) beside each other
@@ -24,4 +27,4 @@ module cable_clip() {
 }
 
 // Printed standing on its end so the loops are round layers that flex.
-if (print_orientation) translate([0, 0, pad_h]) cable_clip(); else cable_clip();
+if (print_orientation) translate([0, 0, pad_h + tail_h]) cable_clip(); else cable_clip();

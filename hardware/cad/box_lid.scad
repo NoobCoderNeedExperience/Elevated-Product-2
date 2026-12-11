@@ -20,8 +20,15 @@ module box_lid() {
     translate([lcd_c[0], lcd_c[1], -0.01])
       hull() {
         translate([0, 0, 0.005]) cube([lcd_view[0], lcd_view[1], 0.01], center = true);
-        translate([0, 0, box_lid_t]) cube([lcd_view[0] + 2 * box_lid_t, lcd_view[1] + 2 * box_lid_t, 0.01], center = true);
+        translate([0, 0, box_lid_t + 0.02]) cube([lcd_view[0] + 2 * box_lid_t, lcd_view[1] + 2 * box_lid_t, 0.01], center = true);
       }
+    // part number P2 and the arrow matching the base, sunk 0.6 mm into the inside
+    // face below the LCD (sunk, not raised: the perfboard's Dupont plugs sit just
+    // under this spot); mirrored so it reads from inside the box
+    translate([w + 40, w + 14, -0.01]) {
+      translate([-8, 0, 0]) label_text("P2", 9, label_depth + 0.01, mirrored = true);
+      translate([13, 0, 0]) align_arrow(h = label_depth + 0.01);
+    }
     // countersunk M3 screws into the base bosses
     for (b = bosses) translate([w + b[0], w + b[1], -0.01]) {
       cylinder(d = m3_clear, h = box_lid_t + 1);

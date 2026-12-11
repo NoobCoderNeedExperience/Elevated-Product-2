@@ -26,18 +26,27 @@ Thời gian: khoảng 2–3 giờ lắp và kiểm tra, cộng **24–48 giờ**
 - [ ] Dây Dupont cái–cái, cái–đực (B17), perfboard (B18), header đực 2,54 mm
 - [ ] Silicon cho bể cá, 100 % silicone, không chống nấm mốc (B20); băng keo xốp 2 mặt, VHB (B21)
 
-**Chi tiết in 3D** (`hardware/stl/`)
-- [ ] `box_base.stl`, `box_lid.stl`, `ds18b20_holder.stl`, `ph_probe_holder.stl`, `cable_clip.stl` × 2
+**Chi tiết in 3D** (`hardware/stl/`). Mỗi chi tiết có số in liền trên nó; các bước bên dưới gọi chi tiết theo số này.
+
+| Số | Chi tiết | File STL | Số lượng | Số in ở đâu | Ảnh |
+|---|---|---|---|---|---|
+| **P1** | Đế hộp (dán ngoài kính, chứa ESP32 và mạch pH) | `P1_box_base.stl` | 1 | Sàn bên trong, kèm mũi tên chỉ về thành có khe USB/BNC | [ảnh](../hardware/cad/preview/P1_box_base.png) |
+| **P2** | Nắp hộp (cửa sổ LCD, 4 trụ bắt LCD) | `P2_box_lid.stl` | 1 | Mặt trong, dưới cửa sổ LCD, kèm mũi tên giống P1 | [ngoài](../hardware/cad/preview/P2_box_lid.png), [trong](../hardware/cad/preview/P2_box_lid_inside.png) |
+| **P3** | Giá đầu dò nhiệt DS18B20 (dán trong bể) | `P3_ds18b20_holder.stl` | 1 | Mặt trước thanh dán, giữa 2 kẹp | [ảnh](../hardware/cad/preview/P3_ds18b20_holder.png) |
+| **P4** | Giá đầu dò pH có lồng bảo vệ (dán trong bể) | `P4_ph_probe_holder.stl` | 1 | Mặt trước thanh dán, giữa 2 kẹp | [ảnh](../hardware/cad/preview/P4_ph_probe_holder.png) |
+| **P5** | Kẹp đi dây cáp | `P5_cable_clip.stl` | 2 | Mặt trước đoạn đuôi dưới 2 rãnh cáp | [ảnh](../hardware/cad/preview/P5_cable_clip.png) |
+
+- [ ] Đã in đủ P1, P2, P3, P4 và P5 × 2; đọc được số trên từng chi tiết.
 
 ## Bước 1. Thử khít bản in (chưa nối dây)
 
-Đặt thử từng linh kiện vào đế hộp. Nếu chỗ nào không vừa, sửa tham số trong `hardware/cad/common.scad` theo bảng “Đo trước khi in” và in lại trước khi đi tiếp.
+Đặt thử từng linh kiện vào đế hộp **P1**. Nếu chỗ nào không vừa, sửa tham số trong `hardware/cad/common.scad` theo bảng “Đo trước khi in” và in lại trước khi đi tiếp.
 
 - [ ] ESP32 nằm trên 2 gờ, đẩy sát thành phải: cổng USB ló vào giữa khe trên thành phải.
 - [ ] Mạch pH đặt lên 4 trụ thấp ở góc dưới phải: đầu BNC nằm trong khe tròn ở thành phải, 4 lỗ vít trùng 4 trụ.
 - [ ] Cắm cáp USB vào ESP32 từ bên ngoài: đầu cáp lọt khe.
-- [ ] LCD đặt lên 4 trụ của nắp, mặt kính hướng ra cửa sổ: cửa sổ nằm đúng vùng chữ.
-- [ ] Úp nắp lên đế: 3 lỗ vít trùng 3 trụ, lưỡi nhỏ của nắp lọt vào khe phía trên đầu BNC.
+- [ ] LCD đặt lên 4 trụ của nắp **P2**, mặt kính hướng ra cửa sổ: cửa sổ nằm đúng vùng chữ.
+- [ ] Úp nắp P2 lên đế P1, mũi tên trên hai chi tiết cùng hướng: 3 lỗ vít trùng 3 trụ, lưỡi nhỏ của nắp lọt vào khe phía trên đầu BNC.
 
 ## Bước 2. Đo ngõ ra mạch pH trước khi nối ESP32
 
@@ -57,7 +66,7 @@ Sau đó tháo khỏi breadboard.
 
 ## Bước 4. Hàn bo nối nhỏ (perfboard)
 
-Bo nối gom các điện trở, bộ chuyển mức và 3 đường nguồn vào một chỗ để dây Dupont cắm vào. Nó nằm ở góc dưới trái của đế (vùng trống khoảng 75 × 22 mm, tránh trụ vít ở góc).
+Bo nối gom các điện trở, bộ chuyển mức và 3 đường nguồn vào một chỗ để dây Dupont cắm vào. Nó nằm ở góc dưới trái của đế P1 (vùng trống khoảng 75 × 22 mm, tránh trụ vít ở góc).
 
 1. Cắt perfboard khoảng **45 × 20 mm**.
 2. Hàn 3 thanh header đực làm đường nguồn, mỗi thanh 4 chân, nối chung với nhau bằng thiếc ở mặt dưới:
@@ -102,7 +111,7 @@ Ghi chú:
 - Màu dây DS18B20 có thể khác (trắng/xanh): xem tờ thông số đi kèm.
 - Đầu dây DS18B20 bấm **đầu Dupont cái loại 1 chân** cho từng sợi (không dùng vỏ 3 chân): từng đầu 1 chân lọt qua lỗ ở thành dưới, nên rút được đầu dò ra để rửa.
 
-## Bước 6. Lắp linh kiện vào đế hộp
+## Bước 6. Lắp linh kiện vào đế hộp P1
 
 Làm theo thứ tự này để tay còn chỗ cắm dây:
 
@@ -113,16 +122,16 @@ Làm theo thứ tự này để tay còn chỗ cắm dây:
 5. **Cắm đầu còn lại** của D1–D11 và D16–D18 vào bo nối theo bảng ở bước 5.
 6. Kiểm tra lại từng dây với bảng; sửa dây sai trước khi đi tiếp.
 
-- [ ] Đế hộp đã có bo nối, mạch pH, ESP32 và dây DS18B20, mọi dây đã cắm.
+- [ ] Đế P1 đã có bo nối, mạch pH, ESP32 và dây DS18B20, mọi dây đã cắm.
 
-## Bước 7. Lắp LCD vào nắp
+## Bước 7. Lắp LCD vào nắp P2
 
-1. Đặt LCD lên 4 trụ ở mặt trong nắp, mặt kính quay vào cửa sổ, chữ đọc đúng chiều khi nhìn từ mặt ngoài (hàng chân của LCD ở cạnh trên).
+1. Đặt LCD lên 4 trụ ở mặt trong nắp P2 (mặt có chữ P2), mặt kính quay vào cửa sổ, chữ đọc đúng chiều khi nhìn từ mặt ngoài (hàng chân của LCD ở cạnh trên).
 2. Bắt 4 vít M3 × 6. Siết vừa tay: siết mạnh làm nứt trụ hoặc kính LCD.
 3. Cắm D12–D15 vào hàng 4 chân của backpack I2C (`GND VCC SDA SCL`, đọc nhãn trên backpack).
 4. Cắm đầu còn lại vào bo nối và bộ chuyển mức theo bảng.
 
-- [ ] LCD đã bắt vào nắp và nối dây.
+- [ ] LCD đã bắt vào nắp P2 và nối dây.
 
 ## Bước 8. Kiểm tra bằng đồng hồ trước khi cấp điện
 
@@ -165,7 +174,7 @@ Mạch pH cần 5,0 ± 0,2 V. Khi cấp từ cổng USB, chân VIN của ESP32 t
 
 1. Xếp gọn dây để không có dây nào bị kẹp giữa nắp và mép thành.
 2. (Không bắt buộc) chạy một đường silicon mỏng trên mép thành để kín hơn; nắp vẫn tháo được sau này.
-3. Úp nắp, bắt 3 vít M3 × 10 đầu bằng.
+3. Úp nắp P2 lên đế P1 sao cho mũi tên trên hai chi tiết cùng chỉ về thành có cổng USB, bắt 3 vít M3 × 10 đầu bằng.
 4. Cắm lại USB: LCD vẫn hiện số đo.
 
 - [ ] Hộp đã đóng và vẫn chạy.
@@ -173,24 +182,24 @@ Mạch pH cần 5,0 ± 0,2 V. Khi cấp từ cổng USB, chân VIN của ESP32 t
 ## Bước 11. Dán hộp và giá đỡ vào bể
 
 **Chọn chỗ**
-- Hộp: **mặt ngoài** kính, cao hơn mặt nước, gần ổ điện, chỗ không bị nước tràn hay bắn, LCD dễ nhìn. Thành phải của hộp (có cổng USB và BNC) quay về phía dễ đi dây.
-- Giá DS18B20 và giá pH: **mặt trong** kính, miếng dán ở phía **trên mặt nước**, cách nhau vài cm, xa máy sưởi và đầu bơm.
+- Hộp (P1 + P2): **mặt ngoài** kính, cao hơn mặt nước, gần ổ điện, chỗ không bị nước tràn hay bắn, LCD dễ nhìn. Thành phải của hộp (có cổng USB và BNC) quay về phía dễ đi dây.
+- Giá DS18B20 (P3) và giá pH (P4): **mặt trong** kính, miếng dán ở phía **trên mặt nước**, cách nhau vài cm, xa máy sưởi và đầu bơm.
 
 **Dán**
 1. Lau sạch chỗ dán bằng cồn, để khô hẳn. Với giá đỡ phía trong: hạ mực nước một chút nếu cần để chỗ dán khô.
-2. Hộp: dán VHB lên mặt đáy hoặc bôi silicon thành các chấm dày khoảng 3 mm (không bôi kín cả mặt), ấn vào kính 1 phút, dán băng dính giấy giữ tạm.
-3. Giá đỡ: bôi silicon lên mặt có rãnh của miếng dán, ấn vào kính 1 phút, dán băng dính giấy giữ tạm. Phần thân giá thả xuống phía nước.
-4. Kẹp cáp: dán 1–2 cái trên đường dây đi từ đầu dò qua mép bể sang hộp.
+2. Hộp: dán VHB lên mặt đáy của P1 hoặc bôi silicon thành các chấm dày khoảng 3 mm (không bôi kín cả mặt), ấn vào kính 1 phút, dán băng dính giấy giữ tạm.
+3. Giá P3 và P4: bôi silicon lên mặt có rãnh (mặt sau, không có chữ) của miếng dán, ấn vào kính 1 phút, dán băng dính giấy giữ tạm. Phần thân giá thả xuống phía nước.
+4. Kẹp cáp P5: bôi silicon lên mặt có rãnh (mặt không có chữ), dán 1–2 cái trên đường dây đi từ đầu dò qua mép bể sang hộp.
 5. **Chờ silicon khô 24–48 giờ.** Trong thời gian này không để nước chạm vào chỗ dán và không cho đầu dò vào giá.
 
 - [ ] Đã dán, đã chờ đủ thời gian khô.
 
 ## Bước 12. Gắn đầu dò và đi dây
 
-1. Ấn đầu dò DS18B20 vào 2 kẹp chữ C của giá, luồn dây qua rãnh ở đỉnh giá.
-2. Ấn thân đầu dò pH vào 2 kẹp của giá pH, nắp đầu dò tựa lên kẹp trên; bầu thuỷ tinh nằm trong lồng và ngập nước ít nhất 2–3 cm.
+1. Ấn đầu dò DS18B20 vào 2 kẹp chữ C của giá P3, luồn dây qua rãnh ở đỉnh giá.
+2. Ấn thân đầu dò pH vào 2 kẹp của giá P4, nắp đầu dò tựa lên kẹp trên; bầu thuỷ tinh nằm trong lồng và ngập nước ít nhất 2–3 cm.
 3. Cắm đầu BNC của đầu dò pH vào đầu BNC ló ra ở thành phải hộp, xoay khoá.
-4. Ấn 2 dây vào kẹp cáp. Mỗi dây chừa một **vòng võng** thấp hơn lỗ vào hộp để nước chảy theo dây nhỏ xuống đất, không vào hộp.
+4. Ấn 2 dây vào kẹp cáp P5. Mỗi dây chừa một **vòng võng** thấp hơn lỗ vào hộp để nước chảy theo dây nhỏ xuống đất, không vào hộp.
 5. Cắm củ sạc 5 V vào ổ điện.
 
 - [ ] Dashboard hiện Online và có số đo mới trong vòng 1 phút.

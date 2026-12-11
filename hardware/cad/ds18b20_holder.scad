@@ -15,6 +15,8 @@ module ds18b20_holder() {
     clip_arm(width / 2 - 4, 8, standoff - ds18_d / 2 - probe_fit - clip_wall + 0.6, z);
     translate([width / 2, pad_t + standoff, z]) c_clip(ds18_d);
   }
+  // part number P3 on the front of the strip between the clips, hidden behind the probe
+  translate([width / 2, pad_t - 0.01, (clip_z[0] + clip_h + clip_z[1]) / 2 + 2]) label_front("P3");
   // cable guide at the top keeps the lead away from the glue joint
   translate([width / 2, pad_t + standoff, -4]) difference() {
     cylinder(r = 4.5, h = 4);

@@ -44,6 +44,12 @@ module box_base() {
     // pH board standoffs
     translate([ph_pos[0] + (ph_board[0] - ph_board_holes[0]) / 2, ph_pos[1] + (ph_board[1] - ph_board_holes[1]) / 2, 0])
       for (x = [0, ph_board_holes[0]], y = [0, ph_board_holes[1]]) translate([x, y, 0]) standoff(ph_standoff_h);
+    // part number P1 and an arrow to the USB/BNC wall, raised on the inside floor
+    // under the LCD (the LCD hangs from the lid about 2 mm above the floor)
+    translate([lcd_pos[0] + lcd_pcb[0] / 2, lcd_pos[1] + lcd_pcb[1] / 2, 0]) {
+      translate([-8, 0, 0]) label_text("P1", 10, label_depth + 0.01);
+      translate([14, 0, 0]) align_arrow(h = label_depth + 0.01);
+    }
     // zip-tie bridge next to the DS18B20 hole (strain relief)
     translate([ds18_x - 5, 4, 0]) difference() {
       cube([10, 4, 4]);

@@ -19,6 +19,8 @@ module ph_probe_holder() {
     clip_arm(width / 2 - 5, 10, standoff - ph_body_d / 2 - probe_fit - clip_wall + 0.6, z);
     translate([width / 2, pad_t + standoff, z]) c_clip(ph_body_d);
   }
+  // part number P4 on the front of the strip between the clips, hidden behind the probe
+  translate([width / 2, pad_t - 0.01, (clip_z[0] + clip_h + clip_z[1]) / 2 + 2]) label_front("P4");
   // Guard cage: open bars (water flows freely) ending in a ring below the bulb.
   ri = ph_body_d / 2 + probe_fit + 2;    // 2 mm air gap around the bulb
   cz = clip_z[0];

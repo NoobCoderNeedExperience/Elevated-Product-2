@@ -93,11 +93,11 @@ Cập nhật lần cuối: 10/12/2026.
 
 | ID | Công việc | Yêu cầu | Trạng thái | Kết quả |
 | --- | --- | --- | --- | --- |
-| T-70 | Giá đỡ đầu dò DS18B20 dán keo vào kính, tháo đầu dò bằng tay | DEV-NFR-08, 09 | ✅ CAD / 🔧 in + thử | `hardware/cad/ds18b20_holder.scad` |
-| T-71 | Giá đỡ đầu dò pH dán keo vào kính, có lồng bảo vệ bầu thuỷ tinh | DEV-NFR-08, 09 | ✅ CAD / 🔧 | `hardware/cad/ph_probe_holder.scad` |
-| T-72 | Nắp hộp: cửa sổ LCD, trụ bắt LCD, lưỡi đóng khe dây | DEV-NFR-08 | ✅ CAD / 🔧 | `hardware/cad/box_lid.scad` |
-| T-73 | Đế hộp in 3D cỡ iPhone 17 (149,6 × 71,5 × 27,6 mm), dán ngoài kính, chứa ESP32 và mạch pH | DEV-NFR-08 (không có chứng nhận IP65, xem README) | ✅ CAD / 🔧 | `hardware/cad/box_base.scad` |
-| T-74 | Kẹp đi dây cáp dán vào kính | DEV-NFR-08 | ✅ CAD / 🔧 | `hardware/cad/cable_clip.scad` |
+| T-70 | P3 · Giá đỡ đầu dò DS18B20 dán keo vào kính, tháo đầu dò bằng tay | DEV-NFR-08, 09 | ✅ CAD / 🔧 in + thử | `hardware/cad/ds18b20_holder.scad` |
+| T-71 | P4 · Giá đỡ đầu dò pH dán keo vào kính, có lồng bảo vệ bầu thuỷ tinh | DEV-NFR-08, 09 | ✅ CAD / 🔧 | `hardware/cad/ph_probe_holder.scad` |
+| T-72 | P2 · Nắp hộp: cửa sổ LCD, trụ bắt LCD, lưỡi đóng khe dây | DEV-NFR-08 | ✅ CAD / 🔧 | `hardware/cad/box_lid.scad` |
+| T-73 | P1 · Đế hộp in 3D cỡ iPhone 17 (149,6 × 71,5 × 27,6 mm), dán ngoài kính, chứa ESP32 và mạch pH | DEV-NFR-08 (không có chứng nhận IP65, xem README) | ✅ CAD / 🔧 | `hardware/cad/box_base.scad` |
+| T-74 | P5 · Kẹp đi dây cáp dán vào kính | DEV-NFR-08 | ✅ CAD / 🔧 | `hardware/cad/cable_clip.scad` |
 | T-75 | Đo kích thước thật bằng thước kẹp, sửa tham số, in thử | — | 👥 | `hardware/cad/README.md` |
 | T-76 | Thử 48 h vật liệu (MAT-005) | DEV-NFR-08 | 👥 18–19/12 | `docs/test_results.md` |
 

@@ -1,9 +1,9 @@
 id,part,spec,qty,used_for,notes
 B01,ESP32 DevKit (ESP32-WROOM-32),"30 or 38 pin, USB, onboard 3.3 V regulator",1,Controller (C2),"Any DevKitC-compatible board; GPIO4, GPIO21, GPIO22, GPIO34 must be broken out"
-B02,DS18B20 waterproof probe,"Stainless sleeve ~6 mm, 1 m cable, 3 wires",1,Temperature sensor (C1),Measure the sleeve and set ds18_d in hardware/cad/common.scad
+B02,DS18B20 waterproof probe,"Stainless sleeve ~6 mm, 1 m cable, 3 wires",1,Temperature sensor (C1),Measure the sleeve and set ds18_d in hardware/cad/common.scad (holder P3)
 B03,Resistor 4.7 kOhm,1/4 W,2,DS18B20 pull-up and pH divider top,
 B04,Resistor 6.8 kOhm,1/4 W,1,pH divider bottom,Keeps the ESP32 ADC pin under 3.3 V (DEV-NFR-07)
-B05,pH probe with BNC,"E-201-C style, 0-14 pH",1,pH sensor (C5),Measure body diameter/length for ph_probe_holder.scad
+B05,pH probe with BNC,"E-201-C style, 0-14 pH",1,pH sensor (C5),Measure body diameter/length for ph_probe_holder.scad (holder P4)
 B06,pH conditioning board,"PH-4502C style, 5 V supply, analogue Po output",1,pH sensor (C5),Output must be measured with buffers before it is connected to the ESP32
 B07,pH buffer solutions,"pH 4.01, 6.86, 9.18 powder or liquid",1 set,Calibration (UC-7),Plus distilled water for rinsing
 B08,LCD 16x2 with I2C backpack,PCF8574 backpack at 0x27 or 0x3F,1,Local display (C3),
@@ -11,11 +11,11 @@ B09,Bidirectional logic level shifter,"4-channel BSS138, 3.3 V <-> 5 V",1,I2C to
 B10,5 V USB charger,"5 V, 2 A, USB output",1,Power supply (C4),Peak load estimate ~0.6 A; 2 A leaves margin (DEV-NFR-07)
 B11,USB cable for the ESP32,Matching the adapter and the ESP32 port (micro-USB or USB-C); plug body about 11.5 x 8 mm,1,Power supply (C4),Measure the plug and set usb_plug in hardware/cad/common.scad
 B12,Buck converter (optional),"MP1584 or LM2596, only if the supply is 9-12 V",0-1,Power supply (C4),Not needed with a 5 V USB charger
-B13,Printed box (box_base + box_lid),"149.6 x 71.5 x 27.6 mm outside, PETG or PLA",1,Electronics housing (DEV-NFR-08),"Printed, not bought; see hardware/cad/README.md (not certified IP65)"
+B13,Printed box (P1 box_base + P2 box_lid),"149.6 x 71.5 x 27.6 mm outside, PETG or PLA",1,Electronics housing (DEV-NFR-08),"Printed, not bought: hardware/stl/P1_box_base.stl and P2_box_lid.stl; see hardware/cad/README.md (not certified IP65)"
 B15,Screws,"M3 x 10 countersunk self-tapping (x3, lid), M3 x 6 self-tapping (x8, pH board and LCD)",1 set,"Box lid, pH board, LCD",
 B16,Zip ties,2.5 mm wide,2,DS18B20 lead strain relief in the box,
 B17,Jumper wires / JST connectors,Dupont female-female and male-female,1 set,Wiring,Use connectors so probes can be removed for cleaning
 B18,Perfboard (optional),5 x 7 cm,1,Resistors and level shifter after the breadboard test,
-B19,3D printing filament,"PETG for the box, PLA (spec) or PETG for holders",~120 g,Printed parts,See hardware/cad/README.md
+B19,3D printing filament,"PETG for the box, PLA (spec) or PETG for holders",~120 g,"Printed parts P1-P5 (P1 base, P2 lid, P3 DS18B20 holder, P4 pH holder, P5 cable clip x2)","Each part carries its number; STL files in hardware/stl/ start with it. See hardware/cad/README.md"
 B20,Aquarium silicone,"100 % silicone, neutral cure, no anti-mould additive",1,"Gluing holders, clips and box to the glass; sealing the lid and cable slots",Apply on dry glass; cure 24-48 h before water contact
 B21,Double-sided tape,"3M VHB (box on the glass, optional) and foam tape (ESP32, small boards)",1 each,Fixing the box and boards,
