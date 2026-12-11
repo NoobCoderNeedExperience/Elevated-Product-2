@@ -7,6 +7,9 @@ export interface Config {
   port: number;
   production: boolean;
   demo: boolean;
+  /** Demo mode's built-in device that sends a normal reading every 15 s. Off with --no-device or DEMO_DEVICE=false,
+   *  so the device simulator can drive the tank alone. */
+  demoDevice: boolean;
   store: StoreKind;
   authMode: AuthMode;
   firebase: {
@@ -34,6 +37,7 @@ function bool(v: string | undefined, dflt: boolean): boolean {
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env, argv: string[] = process.argv): Config {
   const demo = argv.includes('--demo') || bool(env.DEMO_MODE, false);
+  const demoDevice = demo && !argv.includes('--no-device') && bool(env.DEMO_DEVICE, true);
   const production = env.NODE_ENV === 'production';
   const store = (env.STORE ?? (demo ? 'memory' : 'rtdb')) as StoreKind;
   const authMode = (env.AUTH_MODE ?? (demo ? 'dev' : 'firebase')) as AuthMode;
@@ -50,6 +54,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, argv: string[] 
     port: Number(env.PORT ?? 8080),
     production,
     demo,
+    demoDevice,
     store,
     authMode,
     firebase: {

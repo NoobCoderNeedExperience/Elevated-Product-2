@@ -4,7 +4,8 @@ Gửi số đo theo Contract 1 tới backend mỗi 15 giây để thử website,
 Cần Node.js 20 trở lên, không cần cài thêm gói.
 
 ```bash
-# Với máy chủ demo (npm run demo trong backend/), token demo là công khai:
+# Với máy chủ demo, chạy `npm run demo:sim` trong backend/ (demo không có thiết bị giả sẵn,
+# để số đo chỉ đến từ bộ giả lập). Token demo là công khai:
 DEVICE_TOKEN=demo-device-token node tools/simulator/simulate.mjs --url http://localhost:8080 --scenario heater_fail
 
 # Với backend thật: dùng token in ra bởi `npm run provision` (không ghi vào file nào trong repo)

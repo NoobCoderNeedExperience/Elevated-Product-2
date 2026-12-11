@@ -23,8 +23,14 @@ DS18B20 + đầu dò pH ─► ESP32 (firmware) ─HTTPS─► Backend Express/T
 ## Chạy thử trên máy (không cần phần cứng, không cần Firebase)
 
 ```bash
-cd backend && npm ci && npm run demo        # API + dữ liệu mẫu 7 ngày, cổng 8080
+cd backend && npm ci && npm run demo        # API + dữ liệu mẫu 7 ngày, cổng 8080, thiết bị giả sẵn gửi số đo mỗi 15 giây
 cd frontend && npm ci && npm run dev        # http://localhost:5173
+```
+
+Muốn thử một kịch bản lỗi bằng bộ giả lập thì tắt thiết bị giả sẵn có, nếu không hai nguồn cùng gửi và cảnh báo sẽ bật tắt liên tục:
+
+```bash
+cd backend && npm run demo:sim              # như npm run demo nhưng không có thiết bị giả sẵn
 DEVICE_TOKEN=demo-device-token node tools/simulator/simulate.mjs --scenario heater_fail
 ```
 

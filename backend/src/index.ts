@@ -41,8 +41,12 @@ async function main() {
 
   if (cfg.demo) {
     const info = await seedDemo(store, ingest, alerts);
-    startDemoDevice(ingest, info);
-    console.log('[demo] tank-01 seeded with 7 days of readings; a simulated device sends every 15 s.');
+    if (cfg.demoDevice) {
+      startDemoDevice(ingest, info);
+      console.log('[demo] tank-01 seeded with 7 days of readings; a simulated device sends every 15 s.');
+    } else {
+      console.log('[demo] tank-01 seeded with 7 days of readings; built-in device off, send readings with tools/simulator.');
+    }
     console.log('[demo] sign in on the website with the demo buttons (admin / viewer / analyst).');
   }
   if (cfg.jobsEnabled) startJobs(store, alerts);

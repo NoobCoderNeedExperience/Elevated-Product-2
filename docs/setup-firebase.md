@@ -92,8 +92,11 @@ Lưu ý: Render chuyển các biến môi trường thành build argument của 
 
 ## Chạy thử trên máy không cần Firebase
 ```bash
-cd backend && npm ci && npm run demo        # API + dữ liệu mẫu 7 ngày, cổng 8080
+cd backend && npm ci && npm run demo        # API + dữ liệu mẫu 7 ngày, cổng 8080, thiết bị giả sẵn gửi mỗi 15 giây
 cd frontend && npm ci && npm run dev        # http://localhost:5173, bấm “Vào với vai trò Quản trị”
+```
+Để thử kịch bản lỗi bằng bộ giả lập, chạy `npm run demo:sim` thay cho `npm run demo` (tắt thiết bị giả sẵn có), rồi:
+```bash
 DEVICE_TOKEN=demo-device-token node tools/simulator/simulate.mjs --scenario heater_fail
 ```
 Chế độ demo dùng bộ nhớ tạm (mất dữ liệu khi tắt) và đăng nhập giả; backend từ chối cả hai khi `NODE_ENV=production`.
