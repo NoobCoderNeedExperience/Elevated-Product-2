@@ -4,6 +4,29 @@ Các bước này cần **tài khoản của nhóm** (Google/Firebase, Render, G
 
 Thời gian: khoảng 45 phút.
 
+## Dự án Firebase của nhóm (đã cài ngày 11/12/2026)
+
+Đã có sẵn, các bước 1, 2, 3 (bật đăng nhập) và 4 (đăng ký web app) bên dưới **không cần làm lại**:
+
+| Mục | Giá trị |
+|---|---|
+| Project ID | `elevated-smart-aquarium` |
+| Gói | Spark (miễn phí, chưa bật thanh toán) |
+| Realtime Database | `https://elevated-smart-aquarium-default-rtdb.asia-southeast1.firebasedatabase.app` (Singapore) |
+| Quy tắc database | đã đưa lên đúng nội dung `firebase/database.rules.json` |
+| Authentication | đã bật **Email/Password** và **Google** |
+| Web app | `elevated-aquarium-web` |
+| `VITE_FIREBASE_AUTH_DOMAIN` | `elevated-smart-aquarium.firebaseapp.com` |
+| `VITE_FIREBASE_PROJECT_ID` | `elevated-smart-aquarium` |
+| `VITE_FIREBASE_APP_ID` | `1:591904726455:web:fb257f35989400d1da9c32` |
+| `VITE_FIREBASE_API_KEY` | chép từ **Project settings → General → Your apps → elevated-aquarium-web** (không commit) |
+
+`firebase/.firebaserc` đã trỏ sẵn tới `elevated-smart-aquarium`, nên `firebase deploy --only database` chạy được ngay sau khi `firebase login`.
+
+Lưu ý: database đang có **dữ liệu mẫu cũ** (`devices`, `feeding_schedules`, `readings/dev-01_…`, `seed_metadata`, `schema_version`, `tanks`, đều có `is_mock_data: true`) từ phiên bản trước. Backend này không dùng các nhánh đó; nên xoá chúng trong console trước khi chạy `npm run provision` để tránh lẫn với `tanks/tank-01` mới.
+
+Còn lại cho nhóm: bước 3.2 (tạo tài khoản thành viên), bước 5 (khoá service account, provision bể và thiết bị), bước 6 (Render), bước 7 (SMTP).
+
 ## 1. Tạo dự án Firebase
 1. Vào <https://console.firebase.google.com>, **Add project**, đặt tên (ví dụ `elevated-aquarium`). Có thể tắt Google Analytics.
 2. Ghi lại **Project ID** (dạng `elevated-aquarium-xxxxx`).
