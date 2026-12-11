@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { CartesianGrid, Line, LineChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { PeriodSummary, Settings, StatsSeries } from '../lib/api';
 import { useApi, usePrefersReducedMotion, useTank } from '../lib/context';
 import { METRIC_LABEL, formatAxisTime, formatDateTime, formatDuration, formatValue, movingAverage, TIME_ZONE, type Metric } from '../lib/format';
@@ -92,12 +92,14 @@ export function AnalyticsPage() {
     <div className="page">
       <div className="page-head">
         <h1>Phân tích</h1>
-        <div className="filters" role="group" aria-label="Khoảng thời gian">
-          {(['day', 'week'] as const).map((r) => (
-            <button key={r} type="button" className={`btn ${range === r ? 'btn-primary' : ''}`} aria-pressed={range === r} onClick={() => setParam('range', r)}>
-              {r === 'day' ? '1 ngày' : '1 tuần'}
-            </button>
-          ))}
+        <div className="filters">
+          <div className="segmented" role="group" aria-label="Khoảng thời gian">
+            {(['day', 'week'] as const).map((r) => (
+              <button key={r} type="button" aria-pressed={range === r} onClick={() => setParam('range', r)}>
+                {r === 'day' ? '1 ngày' : '1 tuần'}
+              </button>
+            ))}
+          </div>
           <label className="inline">
             Đến ngày
             <input type="date" value={end ?? ''} max={todayLocal()} onChange={(e) => setParam('end', e.target.value || null)} />
@@ -133,14 +135,23 @@ export function AnalyticsPage() {
         </div>
       )}
       {loading && !series && <p className="muted" role="status">Đang tải…</p>}
-      {summary && <SummaryTable summary={summary} />}
       {series && (
         <div className="grid-1">
           {(['temperature', 'ph'] as const).map((m) => (
-            <ChartCard key={m} metric={m} data={data} range={range} reduced={reduced} thresholds={settings?.thresholds[m]} empty={series.items.length === 0} />
+            <ChartCard
+              key={m}
+              metric={m}
+              data={data}
+              range={range}
+              reduced={reduced}
+              thresholds={settings?.thresholds[m]}
+              stats={summary?.[m]}
+              empty={series.items.length === 0}
+            />
           ))}
         </div>
       )}
+      {summary && <SummaryTable summary={summary} />}
       <section className="card" aria-labelledby="export-h">
         <h2 id="export-h">Xuất dữ liệu</h2>
         <p className="muted small">Số đo chi tiết, thống kê 1 phút và cờ chất lượng của khoảng thời gian đang chọn.</p>
@@ -158,6 +169,8 @@ function SummaryTable({ summary }: { summary: PeriodSummary }) {
   return (
     <section className="card" aria-labelledby="sum-h">
       <h2 id="sum-h">Tóm tắt</h2>
+      <details className="more">
+        <summary>Xem bảng số liệu đầy đủ</summary>
       <div className="table-wrap">
         <table>
           <thead>
@@ -190,8 +203,15 @@ function SummaryTable({ summary }: { summary: PeriodSummary }) {
           </tbody>
         </table>
       </div>
+      </details>
     </section>
   );
+}
+
+function headline(metric: Metric, stats?: PeriodSummary[Metric]): string | null {
+  if (!stats || stats.valid_count === 0) return null;
+  if (stats.time_out_of_range_s <= 0) return `${METRIC_LABEL[metric]} nằm trong ngưỡng an toàn suốt khoảng này.`;
+  return `${METRIC_LABEL[metric]} ra ngoài ngưỡng an toàn tổng cộng ${formatDuration(stats.time_out_of_range_s)}.`;
 }
 
 function ChartCard(props: {
@@ -200,30 +220,30 @@ function ChartCard(props: {
   range: RangeKey;
   reduced: boolean;
   thresholds?: { min: number; max: number };
+  stats?: PeriodSummary[Metric];
   empty: boolean;
 }) {
-  const { metric, data, range, reduced, thresholds, empty } = props;
-  const color = metric === 'temperature' ? '#d9480f' : '#1c7ed6';
+  const { metric, data, range, reduced, thresholds, stats, empty } = props;
+  const color = metric === 'temperature' ? '#f56300' : '#0066cc';
+  const line = headline(metric, stats);
   return (
-    <section className="card" aria-labelledby={`chart-${metric}`}>
+    <section className="card chart-card" aria-labelledby={`chart-${metric}`}>
       <h2 id={`chart-${metric}`}>{METRIC_LABEL[metric]}</h2>
+      {line && <p className="chart-headline">{line}</p>}
       {empty ? (
         <p className="muted">Không có dữ liệu trong khoảng này.</p>
       ) : (
         <div className="chart" role="img" aria-label={`Biểu đồ ${METRIC_LABEL[metric]} theo thời gian, kèm đường trung bình trượt`}>
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e3e8ee" />
-              <XAxis dataKey="t" type="number" domain={['dataMin', 'dataMax']} scale="time" tickFormatter={(v) => formatAxisTime(v, range)} minTickGap={40} />
-              <YAxis width={44} domain={['auto', 'auto']} tickFormatter={(v: number) => (metric === 'temperature' ? v.toFixed(1) : v.toFixed(2))} />
+              <CartesianGrid vertical={false} stroke="#e8e8ed" />
+              <XAxis dataKey="t" type="number" domain={['dataMin', 'dataMax']} scale="time" tickFormatter={(v) => formatAxisTime(v, range)} minTickGap={40} axisLine={false} tickLine={false} />
+              <YAxis width={44} domain={['auto', 'auto']} axisLine={false} tickLine={false} tickFormatter={(v: number) => (metric === 'temperature' ? v.toFixed(1) : v.toFixed(2))} />
               <Tooltip
                 labelFormatter={(v) => formatDateTime(Number(v))}
                 formatter={(v: unknown, name: unknown) => [formatValue(metric, v as number), String(name)]}
               />
-              <Legend />
-              {thresholds && <ReferenceLine y={thresholds.min} stroke="#868e96" strokeDasharray="4 4" />}
-              {thresholds && <ReferenceLine y={thresholds.max} stroke="#868e96" strokeDasharray="4 4" />}
-              <Line type="monotone" dataKey={metric} name="Trung bình mỗi điểm" stroke={color} strokeOpacity={0.45} dot={false} isAnimationActive={!reduced} connectNulls={false} />
+              {thresholds && <ReferenceArea y1={thresholds.min} y2={thresholds.max} fill="#34c759" fillOpacity={0.1} stroke="none" ifOverflow="extendDomain" />}
               <Line type="monotone" dataKey={`${metric}_ma`} name="Trung bình trượt" stroke={color} strokeWidth={2.5} dot={false} isAnimationActive={!reduced} />
             </LineChart>
           </ResponsiveContainer>
@@ -231,8 +251,15 @@ function ChartCard(props: {
       )}
       {thresholds && (
         <p className="muted small">
-          Đường nét đứt: ngưỡng {formatValue(metric, thresholds.min)} – {formatValue(metric, thresholds.max)}
+          Dải xanh nhạt: ngưỡng an toàn {formatValue(metric, thresholds.min)} – {formatValue(metric, thresholds.max)}
         </p>
+      )}
+      {stats && stats.valid_count > 0 && (
+        <dl className="figures">
+          <div><dt>Nhỏ nhất</dt><dd>{formatValue(metric, stats.min)}</dd></div>
+          <div><dt>Trung bình</dt><dd>{formatValue(metric, stats.avg)}</dd></div>
+          <div><dt>Lớn nhất</dt><dd>{formatValue(metric, stats.max)}</dd></div>
+        </dl>
       )}
     </section>
   );

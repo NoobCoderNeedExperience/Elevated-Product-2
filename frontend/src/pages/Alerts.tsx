@@ -43,12 +43,11 @@ export function AlertsPage() {
     <div className="page">
       <div className="page-head">
         <h1>Cảnh báo</h1>
-        <div className="filters" role="group" aria-label="Lọc cảnh báo">
+        <div className="segmented" role="group" aria-label="Lọc cảnh báo">
           {FILTERS.map((f) => (
             <button
               key={f.key}
               type="button"
-              className={`btn ${filter === f.key ? 'btn-primary' : ''}`}
               aria-pressed={filter === f.key}
               onClick={() => {
                 const next = new URLSearchParams(params);

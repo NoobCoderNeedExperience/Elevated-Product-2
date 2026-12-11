@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { levelOf } from '../src/components/MetricCard';
 import { formatAge, formatDuration, formatValue, movingAverage } from '../src/lib/format';
 import { periodFor } from '../src/pages/Analytics';
 import { rangeError } from '../src/pages/Settings';
@@ -52,5 +53,20 @@ describe('links keep the tank', () => {
   it('adds tank and extra params', () => {
     expect(withTank('/alerts', 'tank-01', { status: 'active' })).toBe('/alerts?status=active&tank=tank-01');
     expect(withTank('/', null)).toBe('/');
+  });
+});
+
+describe('levelOf (status pill on a reading card)', () => {
+  const range = { min: 24, max: 28 };
+  it('marks values inside the middle of the range as normal', () => {
+    expect(levelOf(26, range)).toBe('ok');
+  });
+  it('marks values within 10% of the range width from a limit as close', () => {
+    expect(levelOf(24.3, range)).toBe('near');
+    expect(levelOf(27.7, range)).toBe('near');
+  });
+  it('marks values past a limit as outside', () => {
+    expect(levelOf(23.9, range)).toBe('outside');
+    expect(levelOf(28.1, range)).toBe('outside');
   });
 });

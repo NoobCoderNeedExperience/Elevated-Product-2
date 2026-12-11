@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Alert } from '../lib/api';
 import { METRIC_LABEL, SEVERITY_LABEL, formatValue, type Metric } from '../lib/format';
 import { withTank } from './Layout';
+import { IconDanger, IconWarn } from './Icons';
 
 /** Shown on the dashboard while any alert is active (WEB-FR-23). */
 export function AlertBanner({ alerts, tankId }: { alerts: Alert[]; tankId: string }) {
@@ -10,6 +11,8 @@ export function AlertBanner({ alerts, tankId }: { alerts: Alert[]; tankId: strin
   const critical = active.some((a) => a.severity === 'critical');
   return (
     <div className={`banner ${critical ? 'banner-critical' : 'banner-warning'}`} role="alert">
+      {critical ? <IconDanger size={20} /> : <IconWarn size={20} />}
+      <div className="banner-body">
       <strong>{active.length === 1 ? 'Có 1 cảnh báo đang hoạt động' : `Có ${active.length} cảnh báo đang hoạt động`}</strong>
       <ul>
         {active.map((a) => (
@@ -22,6 +25,7 @@ export function AlertBanner({ alerts, tankId }: { alerts: Alert[]; tankId: strin
         ))}
       </ul>
       <Link to={withTank('/alerts', tankId, { status: 'active' })}>Xem cảnh báo</Link>
+      </div>
     </div>
   );
 }

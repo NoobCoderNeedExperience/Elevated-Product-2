@@ -2,6 +2,7 @@ import { NavLink, Outlet, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth';
 import { useTank } from '../lib/context';
 import { ROLE_LABEL } from '../lib/format';
+import { BrandMark, TAB_ICONS } from './Icons';
 
 const LINKS = [
   { to: '/', label: 'Tổng quan', end: true },
@@ -29,14 +30,16 @@ export function Layout() {
         Bỏ qua thanh điều hướng
       </a>
       <header className="topbar">
+        <div className="topbar-inner">
         <div className="brand" aria-label="Elevated Smart Aquarium">
-          <span className="brand-mark" aria-hidden="true">◐</span>
+          <BrandMark />
           <span>Elevated Aquarium</span>
         </div>
         <nav aria-label="Trang chính" className="nav">
           {LINKS.map((l) => (
             <NavLink key={l.to} to={withTank(l.to, tankId)} end={l.end} className={({ isActive }) => (isActive ? 'active' : undefined)}>
-              {l.label}
+              {TAB_ICONS[l.to]}
+              <span>{l.label}</span>
             </NavLink>
           ))}
         </nav>
@@ -66,7 +69,7 @@ export function Layout() {
           </span>
           <button
             type="button"
-            className="btn btn-ghost"
+            className="btn btn-ghost small"
             onClick={async () => {
               await signOut();
               navigate('/login', { replace: true });
@@ -74,6 +77,7 @@ export function Layout() {
           >
             Đăng xuất
           </button>
+        </div>
         </div>
       </header>
       <main id="main" tabIndex={-1}>
