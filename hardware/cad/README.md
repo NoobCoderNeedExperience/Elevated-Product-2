@@ -1,61 +1,99 @@
 # Bản vẽ 3D (OpenSCAD) — Elevated Smart Aquarium
 
-Tất cả chi tiết in đều có tham số. Kích thước dùng chung nằm trong [`common.scad`](common.scad);
-mỗi dòng ghi `ASSUMED` là **giả định**, phải đo lại bằng thước kẹp trước khi in (T-75).
+Tất cả chi tiết in đều có tham số. Kích thước dùng chung nằm trong [`common.scad`](common.scad),
+bố trí linh kiện trong hộp nằm trong [`box_layout.scad`](box_layout.scad).
+Mỗi dòng ghi `ASSUMED` là **giả định**, phải đo lại bằng thước kẹp trước khi in (T-75).
 File STL đã xuất sẵn trong [`../stl/`](../stl), ảnh xem trước trong [`preview/`](preview).
+
+Không có chi tiết nào treo lên mép bể: tất cả **dán keo** vào kính.
 
 | Chi tiết | File nguồn | STL | Yêu cầu | Số lượng |
 |---|---|---|---|---|
-| Giá đỡ đầu dò DS18B20, kẹp thành kính, 2 kẹp chữ C | `ds18b20_holder.scad` | `ds18b20_holder.stl` | DEV-NFR-08, 09 | 1 |
-| Giá đỡ đầu dò pH, 2 kẹp chữ C + lồng bảo vệ bầu thuỷ tinh | `ph_probe_holder.scad` | `ph_probe_holder.stl` | DEV-NFR-08, 09 | 1 |
-| Kẹp đi dây cáp trên thành bể (2 rãnh) | `cable_clip.scad` | `cable_clip.stl` | DEV-NFR-08 | 2–3 |
-| Kệ treo hộp IP65 lên thành bể | `enclosure_bracket.scad` | `enclosure_bracket.stl` | DEV-NFR-08 | 1 |
-| Tấm gá linh kiện trong hộp (ESP32, mạch pH, LCD sát nắp trong) | `mounting_plate.scad` | `mounting_plate.stl` | DEV-NFR-08 | 1 |
+| Đế hộp, dán vào mặt ngoài kính, chứa ESP32, mạch pH, bộ chuyển mức, điện trở | `box_base.scad` | `box_base.stl` | DEV-NFR-08 | 1 |
+| Nắp hộp: cửa sổ LCD 16x2 ở mặt ngoài, 4 trụ bắt LCD, lưỡi đóng khe dây | `box_lid.scad` | `box_lid.stl` | DEV-NFR-08 | 1 |
+| Giá đầu dò DS18B20, dán kính phía trong bể, 2 kẹp chữ C | `ds18b20_holder.scad` | `ds18b20_holder.stl` | DEV-NFR-08, 09 | 1 |
+| Giá đầu dò pH, 2 kẹp chữ C + lồng bảo vệ bầu thuỷ tinh | `ph_probe_holder.scad` | `ph_probe_holder.stl` | DEV-NFR-08, 09 | 1 |
+| Kẹp đi dây cáp (2 rãnh), dán kính | `cable_clip.scad` | `cable_clip.stl` | DEV-NFR-08 | 2–3 |
 
-Hộp điện là hộp nhựa IP65 mua sẵn (không in): PLA không kín nước và không đạt IP65.
+## Hộp cỡ iPhone 17
+
+iPhone 17 dài 149,6 × rộng 71,5 × dày 7,95 mm. Hộp giữ đúng mặt 149,6 × 71,5 mm, góc bo như điện thoại,
+và **dày 27,6 mm**. Độ dày do linh kiện quyết định, không thể mỏng như điện thoại:
+
+| Chồng linh kiện | Cao (từ đáy trong) |
+|---|---|
+| LCD 16x2 + backpack I2C phía sau (treo dưới nắp) | 21 mm |
+| ESP32 DevKit đặt trên 2 gờ 16 mm để dây Dupont cắm vào chân bên dưới | 21,6 mm |
+| Mạch pH PH-4502C trên trụ 3 mm + chỗ cho đầu Dupont cắm trên chân | 22,6 mm |
+
+Muốn mỏng hơn: hàn dây thẳng vào chân thay vì dùng Dupont, rồi giảm `wire_clear` (18 → khoảng 8) và
+`esp_ledge_h` (16 → khoảng 6). Hộp khi đó còn khoảng 24 mm vì LCD 16x2 + backpack đã dày 21 mm.
+Kích thước hộp được in ra khi xuất STL (`ECHO: "Box outside: ..."`).
+
+Nhìn từ phía phòng (qua nắp):
+
+```
++---------------------------------------------------+
+| [ LCD 16x2           ]  o  [ ESP32 DevKit   USB]==|==> nguồn 5 V (cáp USB)
+| [                    ]     [                ]     |
+|                            [ mạch pH        BNC]==|==> đầu dò pH
+| o   bộ chuyển mức, điện trở    o  [          ]    |
++---------------------------------x-----------------+
+                                  '--> dây DS18B20
+```
+
+- `o` là 3 trụ vít M3 giữ nắp; chúng nằm ở chỗ trống để không đụng bo mạch.
+- Cổng USB của ESP32 và đầu BNC của mạch pH ló ra khe ở thành phải; khe hở phía trên được lưỡi của nắp đóng lại.
+- Dây DS18B20 vào qua lỗ ở thành dưới, buộc dây rút vào cầu nhỏ bên trong để giảm lực kéo.
 
 ## Đo trước khi in
 
 | Tham số | Giá trị đang dùng | Đo ở đâu |
 |---|---|---|
-| `glass_t` | 6 mm | Độ dày kính thành bể. Nếu bể có viền nhựa trên mép kính, đo cả viền và tăng `hook_top_clear`. |
-| `ds18_d` | 6,0 mm | Đường kính ống inox của đầu dò DS18B20. |
+| `ds18_d`, `ds18_cable_d` | 6,0 mm, 4,5 mm | Ống inox và dây của đầu dò DS18B20. |
 | `ph_body_d`, `ph_body_len` | 12 mm, 105 mm | Thân nhựa đầu dò pH và chiều dài từ mặt dưới nắp đến đầu bầu thuỷ tinh. |
-| `box_out`, `box_in`, `box_in_depth` | 158×90×60, 150×82, sâu 52 | Hộp IP65 thực tế mua về. |
-| `box_screw_pitch` | 80×50 | Khoảng cách 4 lỗ M4 sẽ khoan ở đáy hộp. |
-| `esp32_pcb`, `ph_board_holes`, `buck_holes` | xem file | Bo ESP32, mạch pH (PH-4502C), mạch hạ áp (nếu dùng). |
+| `esp32_pcb` | 55 × 28,5 mm | Bo ESP32 (bo 30 chân khoảng 51 × 28). |
+| `ph_board_holes`, `bnc_axis_h` | 37 × 26, 6 mm | Khoảng cách lỗ vít mạch pH, độ cao trục BNC so với mặt bo. Nếu BNC không nằm giữa cạnh ngắn, sửa `bnc_y` trong `box_layout.scad`. |
+| `lcd_bezel_h`, `lcd_stack_h` | 7 mm, 21 mm | Từ mặt bo LCD đến mặt khung kim loại; tổng dày LCD + backpack. |
+| `usb_plug` | 11,5 × 8 mm | Đầu cáp USB bạn sẽ dùng để cấp nguồn. |
 
-Đổi giá trị trong `common.scad` rồi xuất lại STL:
+Đổi giá trị trong `common.scad` rồi xuất lại STL (OpenSCAD 2021 trở lên):
 
 ```bash
-cd hardware
-for f in ds18b20_holder ph_probe_holder cable_clip enclosure_bracket mounting_plate; do
-  openscad -o stl/$f.stl cad/$f.scad
+cd hardware/cad
+for f in box_base box_lid ds18b20_holder ph_probe_holder cable_clip; do
+  openscad -o ../stl/$f.stl $f.scad
 done
 ```
 
-Xem chi tiết ở tư thế lắp đặt (thay vì tư thế in): mở file trong OpenSCAD và đặt `print_orientation = false` trong `common.scad`.
+Xem chi tiết ở tư thế lắp đặt: đặt `print_orientation = false` trong `common.scad`.
 
-## Cài đặt in (PLA hoặc PETG)
+## Cài đặt in
 
-| | Giá đỡ đầu dò, kẹp cáp | Kệ treo hộp | Tấm gá |
-|---|---|---|---|
-| Vật liệu | PLA (theo spec) hoặc PETG (bền nước hơn) | PLA/PETG | PLA |
-| Lớp | 0,2 mm | 0,2 mm | 0,2 mm |
-| Vỏ (perimeter) | 4 | 4 | 3 |
-| Infill | 40 % gyroid | 50 % | 20 % |
-| Support | chỉ cho vòng lồng bảo vệ của giá pH | không | không |
-| Tư thế | đã xoay sẵn: mặt trên móc kẹp úp xuống bàn in | đã xoay sẵn: mặt kệ úp xuống bàn | phẳng |
+| | Đế và nắp hộp | Giá đỡ đầu dò, kẹp cáp |
+|---|---|---|
+| Vật liệu | PETG (chịu ẩm, ít cong hơn) hoặc PLA | PLA (theo spec) hoặc PETG (bền nước hơn) |
+| Lớp | 0,2 mm | 0,2 mm |
+| Vỏ (perimeter) | 4 | 4 |
+| Infill | 25 % | 40 % gyroid |
+| Support | không | chỉ cho vòng lồng bảo vệ của giá pH |
+| Tư thế | đã xoay sẵn: đế úp đáy (mặt dán) xuống bàn; nắp úp mặt ngoài xuống bàn | đã xoay sẵn: mép trên miếng dán úp xuống bàn, **bật brim** |
 
 Kẹp chữ C được in theo vòng tròn nằm ngang nên uốn được mà không nứt. Nếu đầu dò lỏng, giảm `probe_fit` 0,1 mm; nếu quá chặt, tăng 0,1 mm hoặc giảm `clip_wall`.
 
 ## Lắp đặt
 
-1. **Giá DS18B20**: móc lên mép kính bên trong bể, ấn đầu dò vào 2 kẹp từ phía trước, luồn dây qua rãnh ở đỉnh. Đầu dò cách kính 10 mm để không đo nhầm nhiệt độ của kính.
-2. **Giá pH**: móc lên mép kính, ấn thân đầu dò vào 2 kẹp sao cho nắp đầu dò tựa lên kẹp trên. Bầu thuỷ tinh nằm trong lồng, không chạm kính, sỏi hay đồ trang trí. Lấy ra bằng tay để rửa và hiệu chuẩn (DEV-NFR-09).
-3. **Kệ hộp**: móc lên mép kính sao cho kệ nằm **phía ngoài** bể. Khoan 4 lỗ M4 ở đáy hộp theo `box_screw_pitch`, bắt vít với long đen cao su và một chút silicon để hộp vẫn kín.
-4. **Tấm gá**: đặt vào đáy hộp, bắt 4 vít M3 vào trụ của hộp hoặc dán băng keo 2 mặt VHB. ESP32 buộc bằng dây rút vào 2 thanh ray; mạch pH bắt vít M3 tự ren; LCD bắt 4 vít M3 lên 4 trụ cao 25,5 mm để mặt LCD nằm sát nắp trong suốt.
-5. **Đi dây vào hộp**: dùng ốc siết cáp PG7 (khoan lỗ 12,5 mm) ở thành bên hộp, quay **xuống dưới** để nước không đọng: 1 cho dây DS18B20, 1 cho dây BNC của đầu dò pH, 1 cho dây nguồn 5 V. Không khoan lỗ ở nắp hoặc mặt trên hộp.
-6. Tạo một **vòng võng** (drip loop) ở mỗi dây trước khi vào hộp để nước chảy xuống không theo dây vào ốc siết.
+Keo dùng cho mọi chi tiết: **silicon trung tính dùng cho bể cá** (100 % silicone, loại không chống nấm mốc) hoặc băng keo 2 mặt VHB cho hộp.
+Silicon cần dán lên **kính khô, sạch cồn** và để khô 24–48 giờ trước khi chạm nước.
 
-Kiểm tra 48 giờ trong bể (MAT-005): không nứt giá đỡ, không có nước trong hộp, không gỉ đầu nối. Ghi kết quả vào `docs/test_results.md`.
+1. **Lắp hộp trước khi dán**: ESP32 đặt lên 2 gờ, đẩy sát thành phải cho cổng USB ló ra khe, giữ bằng băng keo xốp 2 mặt trên gờ. Mạch pH bắt 4 vít M3 tự ren, đầu BNC ló ra khe dưới bên phải. Bộ chuyển mức và điện trở (hàn trên miếng perfboard nhỏ) dán băng keo xốp ở góc dưới bên trái. LCD bắt 4 vít M3 lên 4 trụ của nắp.
+2. **Đóng nắp**: cắm cáp USB và luồn dây DS18B20 qua lỗ trước, rồi đậy nắp, bắt 3 vít M3 × 10 đầu bằng. Muốn kín hơn, chạy một đường silicon mỏng trên mép thành trước khi đậy và quanh dây ở các khe.
+3. **Dán hộp**: dán mặt đáy vào **mặt ngoài** kính bể, cao hơn mặt nước, chỗ không bị nước tràn. Mặt LCD hướng ra phòng, cạnh có cổng USB và BNC nên quay về phía dễ đi dây.
+4. **Giá DS18B20 và giá pH**: dán miếng dán phía trên của giá vào **mặt trong** kính, **phía trên mặt nước** (dán lúc kính ở đó khô). Thân giá thả xuống nước. Ấn đầu dò vào 2 kẹp từ phía trước. Đầu dò nhiệt cách kính 10 mm. Bầu thuỷ tinh pH nằm trong lồng, thấp hơn mép trên miếng dán khoảng 126 mm, nên mặt nước cần cao hơn đầu bầu ít nhất 2–3 cm. Lấy đầu dò ra bằng tay để rửa và hiệu chuẩn (DEV-NFR-09).
+5. **Kẹp cáp**: dán 1–2 cái trên kính để giữ dây từ đầu dò đi qua mép bể sang hộp. Tạo một **vòng võng** (drip loop) ở mỗi dây trước khi vào hộp để nước chảy xuống không theo dây vào trong.
+
+## Lưu ý về IP65
+
+Spec (DEV-NFR-08) yêu cầu hộp đạt IP65. Hộp in 3D không có chứng nhận IP65: lớp in có thể thấm nước và các khe dây chỉ được đóng bằng lưỡi nắp. Hộp đặt ngoài bể, trên mặt nước, nên chỉ cần chống nước bắn. Nhóm nên phun nước thử (cổng USB đã rút điện) trước khi chạy 48 giờ, hoặc ghi rõ thay đổi này trong spec.
+
+Kiểm tra 48 giờ trong bể (MAT-005): không nứt giá đỡ, keo không bong, không có nước trong hộp, không gỉ đầu nối. Ghi kết quả vào `docs/test_results.md`.

@@ -9,7 +9,7 @@ Bảng chân: [`hardware/wiring.md`](../hardware/wiring.md) · Linh kiện: [`ha
 - [ ] Thử website với `tools/simulator` (kịch bản `heater_fail`, `ph_unplug`, `offline`) trên backend thật.
 
 ## 1. Đo và in 3D
-1. Đo bằng thước kẹp: độ dày kính bể, đường kính ống DS18B20, thân đầu dò pH, kích thước hộp IP65 (xem bảng “Đo trước khi in”).
+1. Đo bằng thước kẹp: độ dày kính bể, đường kính ống DS18B20, thân đầu dò pH, bo ESP32, mạch pH, LCD và đầu cáp USB (xem bảng “Đo trước khi in”).
 2. Sửa `hardware/cad/common.scad`, xuất lại STL, in thử **giá DS18B20 trước** (nhỏ nhất) để chỉnh `probe_fit`.
 3. In phần còn lại.
 
@@ -52,7 +52,7 @@ cal show
 Sau đó nhúng lại vào pH 6.86 và vào trang **Cài đặt → Hiệu chuẩn pH** của website: chọn dung dịch 6.86, nhập số LCD đang hiện, bấm ghi. Nếu lệch quá 0,1 pH, website đánh dấu pH “Chưa hiệu chuẩn” cho tới lần hiệu chuẩn đạt tiếp theo. Firmware chưa hiệu chuẩn gửi `ph-cal-default` và website cũng đánh dấu như vậy.
 
 ## 6. Lắp vào bể
-Theo `hardware/cad/README.md`, mục “Lắp đặt”: giá đỡ đầu dò, kệ hộp phía ngoài bể, tấm gá trong hộp, 3 ốc siết cáp PG7 quay xuống, vòng võng cho dây.
+Theo `hardware/cad/README.md`, mục “Lắp đặt”: lắp linh kiện vào hộp, đóng nắp, dán hộp ngoài kính và giá đỡ đầu dò trong kính bằng silicon cho bể cá (đợi khô 24–48 giờ), vòng võng cho dây.
 
 ## 7. Chạy thử phần cứng (18–19/12)
 Ghi kết quả vào `docs/test_results.md`. Các lệnh serial `inject ...` giúp tạo lỗi mà không phải rút dây thật.
@@ -68,6 +68,6 @@ Ghi kết quả vào `docs/test_results.md`. Các lệnh serial `inject ...` gi�
 | HW-07 | Như HW-06, với SMTP thật | E-mail đến ≤ 1 phút (WEB-FR-25, khiếm khuyết R3) |
 | HW-08 | Chạy 48 giờ trong bể | ≥ 99 % số đo được lưu, không reset ngoài kế hoạch; xem số lượt đọc ở Firebase console (WEB-NFR-01, SYS-NFR-06) |
 | HW-09 | Tắt dịch vụ backend 2 phút (Render: Suspend) rồi bật | Thiết bị tự gửi bù, không reset, website tự hồi phục (SYS-NFR-04) |
-| MAT-005 | Sau 48 giờ | Giá đỡ không nứt, hộp khô, đầu nối không gỉ (DEV-NFR-08) |
+| MAT-005 | Sau 48 giờ | Giá đỡ không nứt, keo không bong, hộp khô, đầu nối không gỉ (DEV-NFR-08) |
 
 Các test HW lấy theo tham chiếu trong spec (mục 3 và 6.2); mô tả chi tiết từng test nằm trong báo cáo QA của nhóm.

@@ -81,7 +81,7 @@
 
   <!-- enclosure note -->
   <rect x="640" y="90" width="340" height="80" rx="8" fill="#fff" stroke="#adb5bd" stroke-dasharray="6 4"/>
-  <text x="652" y="114" font-size="13" font-weight="bold">Hộp IP65 trên kệ treo, phía trên mặt nước</text>
-  <text x="652" y="134" font-size="12">3 ốc siết cáp PG7 ở thành bên, quay xuống dưới:</text>
-  <text x="652" y="152" font-size="12">dây DS18B20 · dây BNC đầu dò pH · dây nguồn 5 V</text>
+  <text x="652" y="114" font-size="13" font-weight="bold">Hộp in 3D dán ngoài kính, trên mặt nước</text>
+  <text x="652" y="134" font-size="12">Dây ra ngoài: USB và BNC ở thành phải,</text>
+  <text x="652" y="152" font-size="12">dây DS18B20 ở thành dưới</text>
 </svg>

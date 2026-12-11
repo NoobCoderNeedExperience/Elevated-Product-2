@@ -5,12 +5,13 @@
 $fn = 64;
 print_orientation = true;   // false shows the part as installed (used for preview pictures)
 
-// --- Tank -------------------------------------------------------------------
-glass_t      = 6;     // ASSUMED: glass thickness of a 60-90 L tank (5-8 mm common)
-glass_gap    = 0.8;   // extra clearance so the hook slides on without force
-hook_wall    = 4;     // wall thickness of every rim hook
-hook_out_len = 22;    // how far the outer leg reaches down outside the glass
-hook_top_clear = 0;   // raise if the tank has a plastic rim frame on top of the glass
+// --- Glue mounting ----------------------------------------------------------
+// Every part is glued to the glass (no rim hooks). The glue face is the plane
+// y = 0 for probe holders and cable clips, and the outside of the floor for the box.
+pad_t        = 4;     // thickness of the glue pad / vertical strip of each holder
+glue_extra_w = 16;    // the glue pad is this much wider than the strip below it
+glue_h       = 30;    // height of the glue pad at the top of each holder
+groove       = 0.6;   // depth of the shallow grooves that key the glue
 
 // --- Probes -----------------------------------------------------------------
 ds18_d       = 6.0;   // ASSUMED: stainless sleeve of the waterproof DS18B20
@@ -21,41 +22,56 @@ clip_wall    = 2.4;   // C-clip ring wall: thin enough to flex in PLA/PETG
 clip_open    = 0.78;  // opening width as a fraction of the probe diameter
 clip_h       = 10;    // height of each C-clip ring
 
-// --- Enclosure (bought, not printed) ----------------------------------------
-box_out      = [158, 90, 60];   // ASSUMED: IP65 ABS box with clear lid, outside size
-box_in       = [150, 82];       // ASSUMED: usable inner floor
-box_in_depth = 52;              // ASSUMED: floor to lid seal, inside
-box_screw_pitch = [80, 50];     // ASSUMED: holes drilled through the box floor for the bracket (M4)
+// --- Printed box (about the size of an iPhone 17) ---------------------------
+// iPhone 17: 149.6 x 71.5 x 7.95 mm. The box keeps that outline; its thickness
+// comes from the tallest part inside (see box_base.scad, it is echoed on export).
+box_size     = [149.6, 71.5];
+box_r        = 9;      // corner radius, phone-like
+box_wall     = 2.4;
+box_floor    = 2.0;    // this face is glued to the outside of the tank glass
+box_lid_t    = 2.5;
 
 // --- Electronics footprints -------------------------------------------------
-lcd_holes    = [75, 31];   // LCD1602 module, standard M3 hole pitch
 lcd_pcb      = [80, 36];
-lcd_stack_h  = 21;         // PCB + glass + I2C backpack behind it
-esp32_pcb    = [55.0, 28.5];  // ASSUMED: ESP32 DevKitC (30-pin boards are ~51 x 28)
-ph_board_holes = [37, 26];    // ASSUMED: PH-4502C style board M3 pitch (measure!)
-buck_holes   = [30, 16];      // ASSUMED: MP1584/LM2596 small buck module diagonal pitch
+lcd_holes    = [75, 31];   // LCD1602 module, standard M3 hole pitch
+lcd_bezel_h  = 7.0;        // ASSUMED: PCB front to the front of the metal bezel
+lcd_view     = [66, 17];   // window in the lid (visible area is about 64.5 x 16)
+lcd_stack_h  = 21;         // ASSUMED: bezel + PCB + I2C backpack behind it
+esp32_pcb    = [55.0, 28.5];  // ASSUMED: ESP32 DevKitC 38-pin (30-pin boards are ~51 x 28)
+esp32_top_h  = 4.0;        // module shield / USB port above the PCB
+esp32_usb_h  = 1.5;        // USB port centre above the PCB top
+usb_plug     = [11.5, 8];  // ASSUMED: width x height of the USB cable plug body
+ph_board     = [42, 32];   // PH-4502C style board (seller lists 42 x 32 x 20 mm)
+ph_board_holes = [37, 26]; // ASSUMED: M3 hole pitch (measure!)
+bnc_axis_h   = 6.0;        // ASSUMED: BNC socket axis above the pH board PCB top
+bnc_d        = 10.0;       // BNC socket sleeve diameter + clearance
+pcb_t        = 1.6;
+wire_clear   = 18;         // room above a board for Dupont plugs and a bent wire;
+                           // solder wires directly to cut this to ~8 and the box gets thinner
+esp_ledge_h  = 16;         // ESP32 sits on two end ledges so Dupont wires fit under its pins
+ds18_cable_d = 4.5;        // ASSUMED: DS18B20 lead outer diameter
 
 // --- Hardware ----------------------------------------------------------------
 m3_clear   = 3.3;
 m3_pilot   = 2.6;   // for M3 self-tapping into PLA
-m4_clear   = 4.4;
 
 module rounded_box(size, r = 2) {
   // Box with rounded vertical edges.
   hull() for (x = [r, size[0] - r], y = [r, size[1] - r]) translate([x, y, 0]) cylinder(r = r, h = size[2]);
 }
 
-// Inverted U that hangs on the top edge of the glass. Origin: inner face of the
-// glass at the top edge; +Y points into the tank, -Y outside, Z up.
-module rim_hook(width, inner_len, out_len = hook_out_len, t = glass_t) {
-  gap = t + glass_gap;
-  // top bridge
-  translate([0, -gap - hook_wall, hook_top_clear]) cube([width, gap + 2 * hook_wall, hook_wall]);
-  // outer leg with a small inward bump that snaps under nothing but adds grip
-  translate([0, -gap - hook_wall, hook_top_clear - out_len]) cube([width, hook_wall, out_len]);
-  translate([0, -gap - 0.01, hook_top_clear - out_len + 3]) rotate([0, 90, 0]) cylinder(r = 0.6, h = width, $fn = 16);
-  // inner leg
-  translate([0, 0, hook_top_clear - inner_len]) cube([width, hook_wall, inner_len + hook_wall]);
+// Flat strip glued to the glass (inner face at y = 0, +Y away from the glass),
+// from z = 0 (top) down to z = -len, with a wider glue pad at the top.
+// Glue the pad ABOVE the waterline on dry glass (see README).
+module glue_pad(width, len) {
+  difference() {
+    union() {
+      translate([0, 0, -len]) cube([width, pad_t, len]);
+      translate([-glue_extra_w / 2, 0, -glue_h]) cube([width + glue_extra_w, pad_t, glue_h]);
+    }
+    // shallow grooves on the glue face key the silicone
+    for (z = [-glue_h + 5 : 5 : -4]) translate([-glue_extra_w / 2 - 1, -0.01, z]) cube([width + glue_extra_w + 2, groove, 1.2]);
+  }
 }
 
 // C-shaped clip that holds a round probe; it opens toward +Y.
@@ -75,11 +91,11 @@ module c_clip(d, h = clip_h, wall = clip_wall) {
   }
 }
 
-// Arm from the inner leg (at y = hook_wall) out to a clip, with a 45-degree
+// Arm from the glued strip (at y = pad_t) out to a clip, with a 45-degree
 // gusset above it. Parts print upside down, so the gusset is what holds the arm
 // up while printing and stiffens it in the water.
 module clip_arm(x0, w, len, z, h = clip_h) {
-  translate([x0, hook_wall - 0.01, z]) cube([w, len, h]);
-  translate([x0, hook_wall - 0.01, z + h - 0.01])
+  translate([x0, pad_t - 0.01, z]) cube([w, len, h]);
+  translate([x0, pad_t - 0.01, z + h - 0.01])
     rotate([90, 0, 90]) linear_extrude(w) polygon([[0, 0], [len, 0], [0, len]]);
 }

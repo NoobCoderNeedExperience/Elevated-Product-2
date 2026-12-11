@@ -63,8 +63,8 @@ PH-4502C  Do, To: không dùng
 
 Backpack có điện trở kéo lên 5 V trên SDA/SCL nên cần bộ chuyển mức để chân ESP32 không bị kéo lên 5 V. Firmware thử địa chỉ 0x27 rồi 0x3F; nếu chữ mờ, vặn biến trở độ tương phản trên backpack.
 
-## Trong hộp IP65
-- Tấm gá `hardware/stl/mounting_plate.stl`: ESP32 bên trái (cổng USB quay ra mép để nạp code), mạch pH bên phải, LCD trên 4 trụ cao, sát nắp trong.
+## Trong hộp in 3D (cỡ iPhone 17)
+- Bố trí theo `hardware/cad/README.md`: LCD trên nắp (góc trên trái), ESP32 góc trên phải (cổng USB ló ra khe thành phải để cấp nguồn và nạp code), mạch pH góc dưới phải (đầu BNC ló ra khe thành phải).
 - Điện trở và bộ chuyển mức: thử trên breadboard trước, sau đó hàn lên một miếng perfboard nhỏ.
-- Dây vào hộp qua 3 ốc siết cáp PG7 ở thành bên, quay xuống dưới. Dây BNC của đầu dò pH cắm vào mạch pH bên trong hộp.
+- Cáp USB và đầu dò pH cắm từ bên ngoài vào thành phải; dây DS18B20 vào qua lỗ ở thành dưới. Tạo vòng võng cho mỗi dây.
 - Dùng đầu nối (JST/Dupont) cho dây DS18B20 để tháo đầu dò ra rửa được.

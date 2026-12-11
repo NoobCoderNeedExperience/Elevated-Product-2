@@ -5,7 +5,7 @@
 include <common.scad>
 
 width    = 24;
-drop     = 95;                         // inner leg below the top of the glass
+drop     = 95;                         // strip length below the top of the glue pad
 standoff = 14;                         // glass to probe centre
 clip_z   = [-drop + 30, -drop + 70];   // clips grip the plastic body, never the bulb
 tip_margin = 6;                        // ring ends this far below the bulb tip
@@ -14,15 +14,15 @@ cage_len = clip_z[0] - (clip_z[1] + clip_h - ph_body_len - tip_margin);
 cage_bars = 4;
 
 module ph_probe_holder() {
-  rim_hook(width, drop);
+  glue_pad(width, drop);
   for (z = clip_z) {
     clip_arm(width / 2 - 5, 10, standoff - ph_body_d / 2 - probe_fit - clip_wall + 0.6, z);
-    translate([width / 2, hook_wall + standoff, z]) c_clip(ph_body_d);
+    translate([width / 2, pad_t + standoff, z]) c_clip(ph_body_d);
   }
   // Guard cage: open bars (water flows freely) ending in a ring below the bulb.
   ri = ph_body_d / 2 + probe_fit + 2;    // 2 mm air gap around the bulb
   cz = clip_z[0];
-  translate([width / 2, hook_wall + standoff, cz - cage_len]) {
+  translate([width / 2, pad_t + standoff, cz - cage_len]) {
     difference() {
       cylinder(r = ri + 2, h = 3);
       translate([0, 0, -1]) cylinder(r = ri - 2.5, h = 5);   // open bottom so the bulb can be rinsed
@@ -33,11 +33,12 @@ module ph_probe_holder() {
       if (a % 360 != 45 && a % 360 != 135)
         rotate([0, 0, a]) translate([ri, -1.5, 0]) cube([2, 3, cage_len + 1]);
     }
-    // back spine ties the cage to the inner leg
+    // back spine ties the cage to the glued strip
     translate([-5, -standoff, 0]) cube([10, standoff - ri + 0.5, cage_len + 1]);
   }
 }
 
 echo(str("pH cage length = ", cage_len, " mm"));
-// Printed upside down (top of the hook on the bed). Turn on supports for the guard ring only.
-if (print_orientation) translate([0, 0, hook_wall + hook_top_clear]) rotate([180, 0, 0]) ph_probe_holder(); else ph_probe_holder();
+// Printed upside down (top edge of the glue pad on the bed). Use a brim; turn on
+// supports for the guard ring only.
+if (print_orientation) rotate([180, 0, 0]) ph_probe_holder(); else ph_probe_holder();
